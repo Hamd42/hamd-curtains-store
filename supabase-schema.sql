@@ -21,3 +21,16 @@ create policy "Anyone can view active products" on public.products for select us
 drop policy if exists "Customers can submit orders" on public.orders;
 create policy "Customers can submit orders" on public.orders for insert with check(customer_name<>'' and phone<>'' and address<>'' and city<>'' and jsonb_typeof(items)='array');
 -- Orders are not publicly readable. View them only in the Supabase owner dashboard.
+
+-- Private order access for the shop administrator only.
+-- The matching Supabase Auth user must use hamdmarts.info@gmail.com.
+drop policy if exists "Shop admin can view orders" on public.orders;
+create policy "Shop admin can view orders"
+on public.orders for select to authenticated
+using ((auth.jwt() ->> 'email') = 'hamdmarts.info@gmail.com');
+
+drop policy if exists "Shop admin can update orders" on public.orders;
+create policy "Shop admin can update orders"
+on public.orders for update to authenticated
+using ((auth.jwt() ->> 'email') = 'hamdmarts.info@gmail.com')
+with check ((auth.jwt() ->> 'email') = 'hamdmarts.info@gmail.com');
