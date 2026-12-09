@@ -166,6 +166,21 @@ footer{padding:0 22px;background:linear-gradient(115deg,#090908 0%,#19160f 55%,#
 .category-tile:before{content:"";position:absolute;width:90px;height:90px;border:1px solid #b9955830;border-radius:50%;right:-35px;top:-36px;box-shadow:0 0 0 12px #b9955809,0 0 0 25px #b9955806}.category-tile:hover,.category-tile.selected{transform:translateY(-3px);border-color:#b99558;box-shadow:0 9px 22px #20180b12;background:#fffaf0}.category-tile.selected{outline:2px solid #d8b66f55;outline-offset:1px}
 .category-reset-wrap{text-align:center;margin:14px 0 4px}.category-reset{border:0;background:transparent;color:#98743c;text-decoration:underline;text-underline-offset:4px;font-size:12px;font-weight:700;padding:7px 12px;cursor:pointer}.category-reset:hover{color:#5f4724}.tile-mark{font-size:9px;letter-spacing:.15em;color:#a17b40;margin-bottom:10px}.category-tile strong{font:700 17px Georgia;position:relative}.category-tile small{font-size:10px;color:#82796b;margin-top:5px}.tile-arrow{position:absolute;right:13px;bottom:12px;color:#98733a;font-size:16px}
 @media(max-width:850px){.category-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.category-browse{margin:22px 0}.category-heading h3{font-size:21px}.category-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-tile{min-height:104px;padding:12px}.category-tile strong{font-size:16px}}
+
+/* Clear, honest delivery information */
+.delivery-info{background:linear-gradient(120deg,#eee6d7,#faf7f0 58%,#eee5d5);border-top:1px solid #e1d4bd;border-bottom:1px solid #e1d4bd}
+.delivery-inner{max-width:1100px;margin:auto;padding:42px 20px;display:grid;grid-template-columns:1fr 1.2fr;gap:22px 48px;align-items:center}
+.delivery-kicker{font-size:9px;font-weight:800;letter-spacing:.2em;color:#98743c}
+.delivery-copy h2{font:700 clamp(24px,3vw,32px)/1.15 Georgia,serif;color:#211d15;margin:9px 0}
+.delivery-copy>p{font-size:12px;line-height:1.8;color:#766e61;max-width:390px;margin:0}
+.delivery-points{display:grid;gap:12px}
+.delivery-point{display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border:1px solid #e4d8c5;border-radius:9px;background:#ffffffa8}
+.delivery-point>span{font:700 12px Georgia;color:#a17b40;padding-top:2px}
+.delivery-point b{font:700 13px Georgia;color:#2a261e}
+.delivery-point p{font-size:11px;line-height:1.6;color:#7b7367;margin:4px 0 0}
+.delivery-cta{grid-column:2;justify-self:start;display:inline-flex;gap:12px;align-items:center;padding:12px 16px;border-radius:7px;background:#171612;color:#f0d69d;text-decoration:none;font-size:12px;font-weight:800;transition:transform .2s,background .2s}
+.delivery-cta:hover{background:#30291d;transform:translateY(-2px)}
+@media(max-width:700px){.delivery-inner{grid-template-columns:1fr;gap:18px;padding:34px 16px}.delivery-copy>p{max-width:none}.delivery-cta{grid-column:1;width:100%;justify-content:center}}
 </style></head><body>
 <div class="top">PREMIUM READY-MADE CURTAINS · SAHIWAL, PAKISTAN</div>
 <header><div class="nav"><a class="brand" href="#"><span class="logo">H</span><span><b>HAMD CURTAINS</b><small>SAHIWAL · ELEGANCE FOR EVERY HOME</small></span></a><div><a class="link" href="#shop">Shop</a><a class="link" href="orders.html">My Orders / Track Order</a><a class="link" href="#contact">Contact</a><button class="btn" id="cartOpen">Cart (<span id="count">0</span>)</button></div></div></header>
@@ -183,6 +198,17 @@ footer{padding:0 22px;background:linear-gradient(115deg,#090908 0%,#19160f 55%,#
 <div class="category-reset-wrap"><button class="category-reset" type="button" data-cat="All">View all products</button></div>
 <div class="grid" id="products"><div class="empty">Connect the store database to load your real products here.</div></div>
 </main>
+<section class="delivery-info" aria-labelledby="delivery-title">
+  <div class="delivery-inner">
+    <div class="delivery-copy"><span class="delivery-kicker">DELIVERY INFORMATION</span><h2 id="delivery-title">A little clarity before you order.</h2><p>We’ll confirm the delivery arrangements with you directly, so you know the details before your order is dispatched.</p></div>
+    <div class="delivery-points">
+      <div class="delivery-point"><span>01</span><div><b>Area availability</b><p>Contact us to confirm delivery availability for your location.</p></div></div>
+      <div class="delivery-point"><span>02</span><div><b>Delivery charges</b><p>Any applicable delivery charges will be shared by the shop.</p></div></div>
+      <div class="delivery-point"><span>03</span><div><b>Estimated timing</b><p>We’ll confirm the estimated delivery time with you.</p></div></div>
+    </div>
+    <a class="delivery-cta" href="https://wa.me/923029521844?text=Hello%20Hamd%20Curtains%20Sahiwal%2C%20please%20confirm%20delivery%20availability%2C%20charges%20and%20estimated%20timing%20for%20my%20area." target="_blank" rel="noopener noreferrer">Ask about delivery on WhatsApp <span>↗</span></a>
+  </div>
+</section>
 <section class="features" aria-label="Shopping with Hamd Curtains"><div class="wrap"><div><span class="trust-icon" aria-hidden="true">✦</span><b>Curated designs</b><p>Thoughtfully selected styles for a more beautiful home.</p></div><div><span class="trust-icon" aria-hidden="true">▣</span><b>Easy online ordering</b><p>Choose your products and place your order online.</p></div><div><span class="trust-icon" aria-hidden="true">⌁</span><b>Order updates</b><p>Check your order status anytime using your tracking number.</p></div><div><span class="trust-icon" aria-hidden="true">◉</span><b>WhatsApp support</b><p>Have a question? Get in touch with our shop directly.</p><a class="trust-link" href="https://wa.me/923029521844?text=Hello%20Hamd%20Curtains%20Sahiwal%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer">Chat with us →</a></div></div></section>
 <footer id="contact">
   <div class="footer-main">
@@ -222,7 +248,7 @@ footer{padding:0 22px;background:linear-gradient(115deg,#090908 0%,#19160f 55%,#
 </nav>
 
 <div class="modal" id="cartModal"><div class="box"><div class="boxhead"><h2>Your cart</h2><button class="close" data-close="cartModal">×</button></div><div id="cartLines"></div><div class="cart-bottom"><p class="total" id="cartTotal"><span>Subtotal</span><strong>Rs. 0</strong></p><p class="cart-subnote">Delivery charges, if applicable, will be confirmed by the shop.</p><button class="submit" id="goCheckout" disabled>Continue to checkout →</button></div></div></div>
-<div class="modal" id="checkoutModal"><div class="box"><div class="boxhead"><h2>Secure checkout</h2><button class="close" data-close="checkoutModal">×</button></div><form id="checkout"><div class="field"><label>Full name *</label><input name="customer_name" required></div><div class="field"><label>Phone number *</label><input name="phone" required placeholder="03XXXXXXXXX"></div><div class="field"><label>Delivery address *</label><textarea name="address" required></textarea></div><div class="field"><label>City *</label><input name="city" required value="Sahiwal"></div><div class="field"><label>Payment method *</label><select name="payment_method"><option>Cash on Delivery</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option></select></div><div class="field"><label>Order note (optional)</label><textarea name="notes"></textarea></div><div class="note">Cash on Delivery is payable at delivery. JazzCash, Easypaisa and bank transfer are manual payment options; shop receiving details must be added before accepting those payments.</div><div class="summary" id="summary"></div><p class="total" id="finalTotal"></p><button class="submit">Place order</button><p class="note" id="result" aria-live="polite"></p></form></div></div>
+<div class="modal" id="checkoutModal"><div class="box"><div class="boxhead"><h2>Secure checkout</h2><button class="close" data-close="checkoutModal">×</button></div><form id="checkout"><div class="field"><label>Full name *</label><input name="customer_name" required></div><div class="field"><label>Phone number *</label><input name="phone" required placeholder="03XXXXXXXXX"></div><div class="field"><label>Delivery address *</label><textarea name="address" required></textarea></div><div class="field"><label>City *</label><input name="city" required value="Sahiwal"></div><div class="field"><label>Payment method *</label><select name="payment_method"><option>Cash on Delivery</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option></select></div><div class="field"><label>Order note (optional)</label><textarea name="notes"></textarea></div><div class="note">Cash on Delivery is payable at delivery. JazzCash, Easypaisa and bank transfer are manual payment options; shop receiving details must be added before accepting those payments.</div><div class="note" style="margin-top:10px">Delivery availability, any applicable charges and estimated delivery time will be confirmed by the shop before dispatch. For questions, contact us on WhatsApp.</div><div class="summary" id="summary"></div><p class="total" id="finalTotal"></p><button class="submit">Place order</button><p class="note" id="result" aria-live="polite"></p></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 <script>
 const SUPABASE_URL="https://jyuzidyvjrdrymcqdxre.supabase.co",SUPABASE_ANON_KEY="sb_publishable_TOXmAdnvVpYRZA1FG0rw3g_XpNaMLBy";
