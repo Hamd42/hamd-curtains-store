@@ -107,6 +107,7 @@ footer{padding:38px 20px;background:linear-gradient(110deg,#080807,#17150f)}
 .cart-subnote{font-size:11px;color:#82796c;margin:0 0 15px}
 #goCheckout{min-height:50px;cursor:pointer;letter-spacing:.02em}
 #goCheckout:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){#cartModal{bottom:calc(64px + env(safe-area-inset-bottom))}}
 @media(max-width:520px){#cartModal .box{padding:20px 16px}.cart-item{grid-template-columns:70px minmax(0,1fr) auto;gap:10px}.cart-thumb{width:70px;height:82px}.cart-name{font-size:14px}.cart-item-total{font-size:12px}}
 
 </style></head><body>
@@ -128,7 +129,7 @@ footer{padding:38px 20px;background:linear-gradient(110deg,#080807,#17150f)}
   <button type="button" class="dock-cart" id="mobileCartOpen"><span class="dock-icon" aria-hidden="true">▣</span><span>Cart (<b id="mobileCount">0</b>)</span></button>
 </nav>
 
-<div class="modal" id="cartModal"><div class="box"><div class="boxhead"><h2>Your cart</h2><button class="close" data-close="cartModal">×</button></div><div id="cartLines"></div><div class="cart-bottom"><p class="total" id="cartTotal"><span>Subtotal</span><strong>Rs. 0</strong></p><p class="cart-subnote">Delivery charges, if applicable, will be confirmed by the shop.</p><button class="submit" id="goCheckout">Continue to checkout →</button></div></div></div>
+<div class="modal" id="cartModal"><div class="box"><div class="boxhead"><h2>Your cart</h2><button class="close" data-close="cartModal">×</button></div><div id="cartLines"></div><div class="cart-bottom"><p class="total" id="cartTotal"><span>Subtotal</span><strong>Rs. 0</strong></p><p class="cart-subnote">Delivery charges, if applicable, will be confirmed by the shop.</p><button class="submit" id="goCheckout" disabled>Continue to checkout →</button></div></div></div>
 <div class="modal" id="checkoutModal"><div class="box"><div class="boxhead"><h2>Secure checkout</h2><button class="close" data-close="checkoutModal">×</button></div><form id="checkout"><div class="field"><label>Full name *</label><input name="customer_name" required></div><div class="field"><label>Phone number *</label><input name="phone" required placeholder="03XXXXXXXXX"></div><div class="field"><label>Delivery address *</label><textarea name="address" required></textarea></div><div class="field"><label>City *</label><input name="city" required value="Sahiwal"></div><div class="field"><label>Payment method *</label><select name="payment_method"><option>Cash on Delivery</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option></select></div><div class="field"><label>Order note (optional)</label><textarea name="notes"></textarea></div><div class="note">Cash on Delivery is payable at delivery. JazzCash, Easypaisa and bank transfer are manual payment options; shop receiving details must be added before accepting those payments.</div><div class="summary" id="summary"></div><p class="total" id="finalTotal"></p><button class="submit">Place order</button><p class="note" id="result" aria-live="polite"></p></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 <script>
