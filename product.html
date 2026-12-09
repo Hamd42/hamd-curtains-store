@@ -51,6 +51,26 @@ header{box-shadow:0 8px 28px #0002;background:rgba(17,17,15,.98)}
 footer{padding:32px 20px;background:linear-gradient(110deg,#080807,#17150f)}
 @media(max-width:760px){.wrap{padding:26px 14px 48px}.main-image{height:min(100vw,460px);border-radius:13px}.details{padding:22px 18px;border-radius:13px}.thumb{width:70px;height:70px}.benefits{gap:9px}.benefit{padding:12px}}
 
+/* Product page layout upgrade */
+.product{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);gap:34px;align-items:start}
+.gallery{max-width:none;width:100%;position:sticky;top:22px}
+.main-image{height:clamp(440px,48vw,590px);position:relative;isolation:isolate;background:radial-gradient(ellipse at center,#fffdf9 0%,#f1ebdf 78%,#e8dfd0 100%)}
+.main-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1);transform:scale(1);will-change:transform}
+.main-image:hover img{transform:scale(1.055)}
+.details{max-width:none;width:100%;padding:30px 30px 26px}
+.details h1{margin-top:14px;margin-bottom:10px}
+.price{font-size:30px;margin:15px 0 18px}
+.attributes{gap:0;margin:18px 0}
+.attribute{padding:12px 0;border-bottom:1px solid #f0ece5}
+.attribute:last-child{border-bottom:0}
+.buyrow{margin-top:20px}
+.add{box-shadow:0 7px 18px #17161218}
+.add:focus-visible,.quantity button:focus-visible,.thumb:focus-visible{outline:2px solid #a77e37;outline-offset:3px}
+.added{border:1px solid #e3d5b9;border-radius:8px}
+@media(max-width:900px){.product{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:20px}.main-image{height:430px}.details{padding:22px 20px}.benefits{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.product{display:flex;flex-direction:column;gap:22px}.gallery{position:static;max-width:none;width:100%}.main-image{height:min(100vw,460px)}.details{max-width:none;width:100%;padding:22px 18px}.benefits{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.buyrow{flex-wrap:nowrap}.quantity button{width:36px}.add{padding:0 10px;font-size:12px}.benefits{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
