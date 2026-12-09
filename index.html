@@ -142,6 +142,24 @@ footer{padding:38px 20px;background:linear-gradient(110deg,#080807,#17150f)}
 @media(max-width:850px){.features .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 @media(max-width:700px){.features .wrap{grid-template-columns:1fr;gap:14px}.features .wrap>div{padding:12px 14px}.trust-icon{margin-bottom:8px}}
 
+
+/* Refined multi-column footer */
+footer{padding:0 22px;background:linear-gradient(115deg,#090908 0%,#19160f 55%,#0b0b0a 100%);border-top:1px solid #b9955840}
+.footer-main{max-width:1100px;margin:auto;padding:54px 0 42px;display:grid;grid-template-columns:1.55fr 1fr 1.35fr .8fr;gap:38px}
+.footer-brand{max-width:330px}
+.footer-logo{display:inline-block;color:#f3e5c7;text-decoration:none;font:700 23px Georgia;letter-spacing:.12em}
+.footer-logo span{color:#d8b66f}
+.footer-brand p{max-width:300px;margin:16px 0 20px;color:#bdb4a5;font-size:12px;line-height:1.9}
+.footer-visit{display:inline-flex;align-items:center;gap:18px;padding:10px 14px;border:1px solid #b9955870;border-radius:6px;color:#e5c783;text-decoration:none;font-size:11px;font-weight:800;transition:background .2s,border-color .2s}
+.footer-visit:hover{background:#d8b66f18;border-color:#d8b66f}
+.footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.footer-col h3{margin:4px 0 8px;color:#e6c982;font:700 15px Georgia;letter-spacing:.04em}
+.footer-col a,.footer-col span{color:#c8c0b3;text-decoration:none;font-size:12px;line-height:1.8;overflow-wrap:anywhere;transition:color .2s}
+.footer-col a:hover{color:#f1d99e}
+.footer-bottom{max-width:1100px;margin:auto;padding:17px 0 20px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:14px;color:#8f887d;font-size:10px;letter-spacing:.03em}
+@media(max-width:760px){.footer-main{grid-template-columns:1fr 1fr;gap:30px 22px;padding:40px 0 30px}.footer-brand{grid-column:1/-1;max-width:440px}.footer-bottom{flex-direction:column;gap:7px;padding-bottom:24px}}
+@media(max-width:420px){footer{padding-left:18px;padding-right:18px}.footer-main{gap:26px 14px}.footer-col h3{font-size:14px}.footer-col a,.footer-col span{font-size:11px}.footer-bottom{font-size:9px}}
+
 </style></head><body>
 <div class="top">PREMIUM READY-MADE CURTAINS · SAHIWAL, PAKISTAN</div>
 <header><div class="nav"><a class="brand" href="#"><span class="logo">H</span><span><b>HAMD CURTAINS</b><small>SAHIWAL · ELEGANCE FOR EVERY HOME</small></span></a><div><a class="link" href="#shop">Shop</a><a class="link" href="orders.html">My Orders / Track Order</a><a class="link" href="#contact">Contact</a><button class="btn" id="cartOpen">Cart (<span id="count">0</span>)</button></div></div></header>
@@ -152,7 +170,35 @@ footer{padding:38px 20px;background:linear-gradient(110deg,#080807,#17150f)}
 <div class="grid" id="products"><div class="empty">Connect the store database to load your real products here.</div></div>
 </main>
 <section class="features" aria-label="Shopping with Hamd Curtains"><div class="wrap"><div><span class="trust-icon" aria-hidden="true">✦</span><b>Curated designs</b><p>Thoughtfully selected styles for a more beautiful home.</p></div><div><span class="trust-icon" aria-hidden="true">▣</span><b>Easy online ordering</b><p>Choose your products and place your order online.</p></div><div><span class="trust-icon" aria-hidden="true">⌁</span><b>Order updates</b><p>Check your order status anytime using your tracking number.</p></div><div><span class="trust-icon" aria-hidden="true">◉</span><b>WhatsApp support</b><p>Have a question? Get in touch with our shop directly.</p><a class="trust-link" href="https://wa.me/923029521844?text=Hello%20Hamd%20Curtains%20Sahiwal%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer">Chat with us →</a></div></div></section>
-<footer id="contact"><div class="foot"><div><b style="font:22px Georgia;color:#e5c37e">HAMD CURTAINS SAHIWAL</b><br><small>Elegance for every home · Premium ready-made curtains</small></div><small>Call / WhatsApp: <a href="tel:03029521844" style="color:#e5c37e">03029521844</a><br>Bery Wala Chowk, Sahiwal, Punjab, Pakistan<br><a href="mailto:hamdmarts.info@gmail.com" style="color:#e5c37e">hamdmarts.info@gmail.com</a></small><small><a href="https://www.facebook.com/share/1DwwEcW5er/" style="color:#e5c37e">Facebook</a> · <a href="https://www.tiktok.com/@hamd.curtain.sahi?_r=1&_t=ZS-9BuY3IHi5uj" style="color:#e5c37e">TikTok</a><br><a href="https://maps.app.goo.gl/QZJLaRjZ9uzWRJdv7" style="color:#e5c37e">Get directions</a></small></div></footer>
+<footer id="contact">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#top">HAMD <span>CURTAINS</span></a>
+      <p>Elegance for every home. Discover thoughtfully selected ready-made curtains and home furnishing essentials in Sahiwal.</p>
+      <a class="footer-visit" href="https://maps.app.goo.gl/QZJLaRjZ9uzWRJdv7" target="_blank" rel="noopener noreferrer">Visit our shop <span>↗</span></a>
+    </div>
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <a href="#shop">Shop collection</a>
+      <a href="orders.html">My orders</a>
+      <a href="orders.html#track">Track an order</a>
+    </div>
+    <div class="footer-col">
+      <h3>Get in touch</h3>
+      <a href="tel:03029521844">03029521844</a>
+      <a href="mailto:hamdmarts.info@gmail.com">hamdmarts.info@gmail.com</a>
+      <span>Bery Wala Chowk, Sahiwal,<br>Punjab, Pakistan</span>
+      <a href="https://maps.app.goo.gl/QZJLaRjZ9uzWRJdv7" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+    </div>
+    <div class="footer-col footer-social">
+      <h3>Follow us</h3>
+      <a href="https://www.facebook.com/share/1DwwEcW5er/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+      <a href="https://www.tiktok.com/@hamd.curtain.sahi?_r=1&_t=ZS-9BuY3IHi5uj" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+      <a href="https://wa.me/923029521844" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="footerYear">2026</span> Hamd Curtains Sahiwal. All rights reserved.</span><span>Made with care for your home.</span></div>
+</footer>
 
 <nav class="mobile-dock" id="mobileDock" aria-label="Mobile shopping navigation">
   <a href="#shop"><span class="dock-icon" aria-hidden="true">⌕</span><span>Shop</span></a>
