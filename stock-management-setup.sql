@@ -70,10 +70,10 @@ begin
   end loop;
 
   insert into public.orders
-    (customer_name, phone, address, city, payment_method, notes, items, total, status)
+    (customer_name, phone, address, city, payment_method, notes, items, subtotal, total, status)
   values
     (trim(p_customer_name), trim(p_phone), trim(p_address), trim(p_city),
-     p_payment_method, nullif(trim(coalesce(p_notes,'')),''), v_items, v_total, 'new')
+     p_payment_method, nullif(trim(coalesce(p_notes,'')),''), v_items, v_total, v_total, 'new')
   returning id into v_order_id;
 
   return jsonb_build_object('id', v_order_id, 'items', v_items, 'total', v_total);
