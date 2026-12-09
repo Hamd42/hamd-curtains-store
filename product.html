@@ -8,7 +8,50 @@
 <style>
 :root{--black:#11110f;--gold:#d8b66f;--cream:#f7f4ee;--muted:#81796d}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#171612;font-family:"DM Sans",sans-serif}.top{background:#0b0b0a;color:#e9d6ad;text-align:center;padding:9px;font-size:10px;letter-spacing:.16em}header{background:var(--black);color:#fff}.nav{max-width:1120px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{display:flex;gap:10px;align-items:center;color:white;text-decoration:none}.logo{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:24px Georgia}.brand b{font:700 18px Georgia;letter-spacing:.1em}.brand small{display:block;color:#cdbb91;font-size:9px;letter-spacing:.13em;margin-top:4px}.nav a.back{color:#ead8b4;text-decoration:none;font-size:13px}.wrap{max-width:1120px;margin:auto;padding:35px 20px 60px}.crumb{font-size:12px;color:var(--muted);margin-bottom:22px}.crumb a{color:#80632f;text-decoration:none}.product{display:flex;flex-direction:column;gap:28px;align-items:center}.gallery{width:100%;max-width:760px;min-width:0}.main-image{height:500px;background:#eee8dd;border:1px solid #e5ded2;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#8a7045;font:25px Georgia}.main-image img{width:100%;height:100%;object-fit:contain}.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.thumb{width:76px;height:76px;border:1px solid #ded5c7;border-radius:7px;background:#fff;overflow:hidden;padding:0;cursor:pointer}.thumb.active{border:2px solid #b18a42}.thumb img{width:100%;height:100%;object-fit:cover}.details{width:100%;max-width:760px;padding:0}.eyebrow{color:#98743c;font-size:10px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}.details h1{font:700 clamp(30px,4vw,43px)/1.15 "Playfair Display",Georgia;margin:12px 0}.price{font-size:25px;font-weight:800;margin:18px 0;color:#211d15}.rule{height:1px;background:#e2d9cc;margin:22px 0}.description{font-size:14px;line-height:1.85;color:#696257;white-space:pre-line}.attributes{display:grid;gap:11px;margin:20px 0}.attribute{display:flex;gap:12px;font-size:13px}.attribute span:first-child{width:92px;color:#8a8174}.attribute strong{font-weight:700}.buyrow{display:flex;gap:10px;margin-top:24px}.quantity{display:flex;align-items:center;border:1px solid #d9d0c3;border-radius:6px;background:white}.quantity button{border:0;background:transparent;width:38px;height:48px;font-size:20px}.quantity span{min-width:25px;text-align:center;font-weight:700}.add{flex:1;border:0;border-radius:6px;background:#171612;color:#f0d69d;font-weight:800;padding:0 18px;cursor:pointer}.added{display:none;margin-top:14px;padding:12px;background:#eee7d9;color:#5f4b2a;border-radius:6px;font-size:13px;line-height:1.6}.added.show{display:block}.added a{color:#654b1d;font-weight:800}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}.benefit{border:1px solid #e4dccf;border-radius:8px;padding:13px;font-size:11px;color:#71695d;line-height:1.5}.benefit b{display:block;color:#2a261e;margin-bottom:4px}.state{background:#fff;border:1px solid #e5ded2;border-radius:10px;padding:35px;text-align:center;color:#746b5f;line-height:1.7}.state a{color:#76591f;font-weight:700}footer{background:#0b0b0a;color:#c4bbaa;padding:25px 20px;text-align:center;font-size:12px;line-height:1.8}footer b{color:#e5c37e;font:20px Georgia}@media(max-width:760px){.wrap{padding:25px 14px 45px}.product{gap:22px}.main-image{height:min(100vw,430px)}.details{padding:0}.benefits{grid-template-columns:1fr 1fr}.nav{padding:12px 14px}.brand b{font-size:15px}}@media(max-width:420px){.buyrow{flex-wrap:wrap}.quantity{flex:0 0 auto}.add{min-height:48px}.benefits{grid-template-columns:1fr}}
 
-.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;align-items:center;gap:10px;padding:11px 17px 11px 12px;border-radius:999px;background:#168b50;color:#fff;text-decoration:none;font:700 13px "DM Sans",Arial,sans-serif;box-shadow:0 6px 22px #0003;transition:transform .2s,background .2s}.whatsapp-float:hover{background:#107641;transform:translateY(-2px)}.whatsapp-float svg{width:25px;height:25px;flex:0 0 25px;fill:currentColor}@media(max-width:600px){.whatsapp-float{right:14px;bottom:14px;padding:12px;border-radius:50%;width:52px;height:52px;justify-content:center}.whatsapp-float span{display:none}}</style>
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;align-items:center;gap:10px;padding:11px 17px 11px 12px;border-radius:999px;background:#168b50;color:#fff;text-decoration:none;font:700 13px "DM Sans",Arial,sans-serif;box-shadow:0 6px 22px #0003;transition:transform .2s,background .2s}.whatsapp-float:hover{background:#107641;transform:translateY(-2px)}.whatsapp-float svg{width:25px;height:25px;flex:0 0 25px;fill:currentColor}@media(max-width:600px){.whatsapp-float{right:14px;bottom:14px;padding:12px;border-radius:50%;width:52px;height:52px;justify-content:center}.whatsapp-float span{display:none}}
+/* Premium storefront styling */
+:root{--gold:#d8b66f;--cream:#f8f5ef}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse at 50% 0%,#fffdf8 0%,#f8f5ef 55%,#f3eee5 100%)}
+.top{padding:11px 14px;font-size:10px;letter-spacing:.22em;background:linear-gradient(90deg,#090908,#242016,#090908)}
+header{box-shadow:0 8px 28px #0002;background:rgba(17,17,15,.98)}
+.nav{min-height:74px}
+.logo{width:46px;height:46px;box-shadow:inset 0 0 0 3px #d8b66f18}
+.brand b{font-size:20px;letter-spacing:.13em}
+.nav a.back{padding:10px 14px;border:1px solid #9c7b43;border-radius:7px;transition:all .2s}
+.nav a.back:hover{background:#d8b66f;color:#171612}
+.wrap{padding-top:42px;padding-bottom:70px}
+.crumb{margin-bottom:25px;font-size:12px;letter-spacing:.02em}
+.crumb a{font-weight:700}
+.product{gap:25px}
+.gallery{max-width:820px}
+.main-image{height:clamp(340px,54vw,560px);border-radius:18px;border-color:#e4dac9;background:linear-gradient(145deg,#f5f1e9,#e9e1d3);box-shadow:0 14px 38px #20180b0c}
+.thumbs{gap:12px;margin-top:14px}
+.thumb{width:82px;height:82px;border-radius:9px;transition:border .2s,transform .2s;box-shadow:0 3px 10px #20180b0a}
+.thumb:hover{transform:translateY(-2px);border-color:#b18a42}
+.details{max-width:820px;background:#fff;border:1px solid #e9e1d5;border-radius:16px;padding:28px 32px;box-shadow:0 12px 34px #20180b0a}
+.eyebrow{letter-spacing:.22em}
+.details h1{font-size:clamp(30px,4vw,45px);letter-spacing:-.02em}
+.price{font-size:28px;color:#735522}
+.rule{background:#eee7dc}
+.description{font-size:14px;line-height:1.9;color:#6e675c}
+.attribute{padding:9px 0;border-bottom:1px solid #f0ece5}
+.attribute:last-child{border-bottom:0}
+.attribute span:first-child{color:#8a8174}
+.buyrow{gap:12px}
+.quantity{border-radius:8px;overflow:hidden}
+.quantity button{width:43px;height:50px;cursor:pointer;transition:background .2s}
+.quantity button:hover{background:#f4efe5}
+.add{border-radius:8px;min-height:50px;letter-spacing:.03em;transition:transform .2s,background .2s}
+.add:hover{background:#30291d;transform:translateY(-1px)}
+.benefits{gap:14px}
+.benefit{padding:16px;border-radius:10px;background:#fff;box-shadow:0 4px 16px #20180b06}
+.benefit b{font-size:12px;letter-spacing:.02em}
+.state{border-radius:14px;box-shadow:0 10px 28px #20180b0a;padding:48px 25px}
+footer{padding:32px 20px;background:linear-gradient(110deg,#080807,#17150f)}
+@media(max-width:760px){.wrap{padding:26px 14px 48px}.main-image{height:min(100vw,460px);border-radius:13px}.details{padding:22px 18px;border-radius:13px}.thumb{width:70px;height:70px}.benefits{gap:9px}.benefit{padding:12px}}
+
+</style>
 </head>
 <body>
 <div class="top">PREMIUM READY-MADE CURTAINS · SAHIWAL, PAKISTAN</div>
