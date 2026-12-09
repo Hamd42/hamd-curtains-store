@@ -36,10 +36,10 @@ begin
 
   -- Lock products in a stable order to prevent overselling during simultaneous checkouts.
   for v_item in
-    select (x->>'product_id')::uuid as product_id, sum((x->>'quantity')::integer)::integer as quantity
-    from jsonb_array_elements(p_items) x
-    group by (x->>'product_id')::uuid
-    order by (x->>'product_id')::uuid
+    select (item->>'product_id')::uuid as product_id, sum((item->>'quantity')::integer)::integer as quantity
+    from jsonb_array_elements(p_items) as t(item)
+    group by (item->>'product_id')::uuid
+    order by (item->>'product_id')::uuid
   loop
     v_qty := v_item.quantity;
     if v_qty is null or v_qty < 1 then
@@ -82,3 +82,6 @@ $$;
 
 revoke all on function public.place_customer_order(text,text,text,text,text,text,jsonb) from public;
 grant execute on function public.place_customer_order(text,text,text,text,text,text,jsonb) to anon, authenticated;
+
+
+notify pgrst, 'reload schema';
