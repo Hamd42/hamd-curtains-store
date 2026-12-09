@@ -110,6 +110,26 @@ footer{padding:38px 20px;background:linear-gradient(110deg,#080807,#17150f)}
 @media(max-width:700px){#cartModal{bottom:calc(64px + env(safe-area-inset-bottom))}}
 @media(max-width:520px){#cartModal .box{padding:20px 16px}.cart-item{grid-template-columns:70px minmax(0,1fr) auto;gap:10px}.cart-thumb{width:70px;height:82px}.cart-name{font-size:14px}.cart-item-total{font-size:12px}}
 
+
+/* Keep the header cart button usable on narrow mobile screens */
+@media(max-width:700px){
+  .nav{gap:8px;padding-left:12px;padding-right:12px}
+  .brand{flex:1 1 auto;min-width:0;gap:8px}
+  .brand>span:last-child{min-width:0}
+  .brand b{display:block;white-space:nowrap;letter-spacing:.08em}
+  .brand small{white-space:nowrap;letter-spacing:.08em}
+  .nav>div{flex:0 0 auto;min-width:0}
+  #cartOpen{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:10px 12px;font-size:12px}
+}
+@media(max-width:380px){
+  .nav{padding-left:9px;padding-right:9px;gap:6px}
+  .logo{width:34px;height:34px;font-size:21px}
+  .brand{gap:7px}
+  .brand b{font-size:13px;letter-spacing:.06em}
+  .brand small{font-size:6px;letter-spacing:.05em}
+  #cartOpen{padding:9px 10px;font-size:11px}
+}
+
 </style></head><body>
 <div class="top">PREMIUM READY-MADE CURTAINS · SAHIWAL, PAKISTAN</div>
 <header><div class="nav"><a class="brand" href="#"><span class="logo">H</span><span><b>HAMD CURTAINS</b><small>SAHIWAL · ELEGANCE FOR EVERY HOME</small></span></a><div><a class="link" href="#shop">Shop</a><a class="link" href="orders.html">My Orders / Track Order</a><a class="link" href="#contact">Contact</a><button class="btn" id="cartOpen">Cart (<span id="count">0</span>)</button></div></div></header>
