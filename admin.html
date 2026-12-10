@@ -78,7 +78,7 @@ const SUPABASE_ANON_KEY="sb_publishable_TOXmAdnvVpYRZA1FG0rw3g_XpNaMLBy";
 const ADMIN_EMAIL="hamdmarts.info@gmail.com";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);let allOrders=[],allProducts=[],editingImageUrl="";
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("ordersTab").classList.toggle("hidden",b.dataset.tab!=="ordersTab");$("productsTab").classList.toggle("hidden",b.dataset.tab!=="productsTab");if(b.dataset.tab==="productsTab")loadProducts();if(b.dataset.tab==="heroTab")loadHeroImages()});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("ordersTab").classList.toggle("hidden",b.dataset.tab!=="ordersTab");$("productsTab").classList.toggle("hidden",b.dataset.tab!=="productsTab");$("heroTab").classList.toggle("hidden",b.dataset.tab!=="heroTab");if(b.dataset.tab==="productsTab")loadProducts();if(b.dataset.tab==="heroTab")loadHeroImages()});
 
 function money(n){return "Rs. "+Number(n||0).toLocaleString("en-PK")}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
