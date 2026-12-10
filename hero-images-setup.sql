@@ -27,3 +27,8 @@ drop policy if exists "Shop admin delete hero images" on storage.objects;
 create policy "Shop admin delete hero images" on storage.objects
 for delete to authenticated
 using (bucket_id = 'product-images' and (storage.foldername(name))[1] = 'hero-slides' and (auth.jwt()->>'email') = 'hamdmarts.info@gmail.com');
+
+-- Explicit table privileges are required in addition to the RLS policies above.
+grant usage on schema public to anon, authenticated;
+grant select on table public.hero_slides to anon;
+grant select, insert, update, delete on table public.hero_slides to authenticated;
