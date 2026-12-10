@@ -328,6 +328,27 @@ main.wrap{padding:45px 15px 52px}.collection-heading{display:block;margin-bottom
 @media(prefers-reduced-motion:reduce){#heroSlideImage{transition:none}}
 
 
+
+/* Slower, cinematic curtain-photo movement */
+.hero-image-frame{background:#d9cfbf}
+.hero-image-frame img{
+ opacity:1;
+ transform:scale(1.025);
+ transition:opacity 1.15s ease-in-out,transform 5.8s cubic-bezier(.2,.65,.25,1),filter 1.15s ease-in-out;
+ animation:none;
+ will-change:opacity,transform;
+}
+.hero-image-frame img.is-changing{opacity:0!important;transform:scale(1.065);filter:blur(3px)}
+.hero-image-frame img.slide-arrive{animation:hamdSlowPhotoMove 6.2s cubic-bezier(.2,.65,.25,1) both}
+@keyframes hamdSlowPhotoMove{
+ from{opacity:.55;transform:scale(1.075)}
+ to{opacity:1;transform:scale(1.015)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-image-frame img.slide-arrive{animation:none!important}
+ .hero-image-frame img{transition:opacity .25s ease!important}
+}
+
 /* Signature motion: refined curtain-inspired hero entrance and image transitions */
 .hero-editorial .hero-kicker,
 .hero-editorial h1,
@@ -482,14 +503,21 @@ async function startHeroSlideshow(){
   heroSlideIndex=(next+heroSlides.length)%heroSlides.length;
   image.classList.add("is-changing");
   const nextUrl=heroSlides[heroSlideIndex],preload=new Image();
-  preload.onload=()=>{image.src=nextUrl;image.alt="Hamd Curtains featured curtain design "+(heroSlideIndex+1);image.classList.remove("is-changing");};
+  preload.onload=()=>{
+   image.src=nextUrl;
+   image.alt="Hamd Curtains featured curtain design "+(heroSlideIndex+1);
+   image.classList.remove("is-changing","slide-arrive");
+   void image.offsetWidth;
+   image.classList.add("slide-arrive");
+   image.classList.remove("is-changing");
+  };
   preload.onerror=()=>image.classList.remove("is-changing");
   preload.src=nextUrl;
   dots.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("active",i===heroSlideIndex));
  }
  dots.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>showHeroSlide(Number(button.dataset.slide))));
  if(heroSlideTimer)window.clearInterval(heroSlideTimer);
- heroSlideTimer=window.setInterval(()=>showHeroSlide(heroSlideIndex+1),1000);
+ heroSlideTimer=window.setInterval(()=>showHeroSlide(heroSlideIndex+1),6500);
 }
 function render(){let q=$("search").value.toLowerCase(),color=$("colorFilter").value,stock=$("stockFilter").value,min=$("minPrice").value===""?null:Number($("minPrice").value),max=$("maxPrice").value===""?null:Number($("maxPrice").value),list=products.filter(p=>{let price=Number(p.price||0),available=Number(p.stock||0),text=[p.name,p.category,p.color,p.description].join(" ").toLowerCase();return(category==="All"||p.category===category)&&text.includes(q)&&(!color||String(p.color||"").trim()===color)&&(stock==="all"||(stock==="in"&&available>0)||(stock==="out"&&available<=0))&&(min===null||price>=min)&&(max===null||price<=max);});if($("sort").value==="low")list.sort((a,b)=>a.price-b.price);if($("sort").value==="high")list.sort((a,b)=>b.price-a.price);$("filterCount").textContent="Showing "+list.length+" of "+products.length+" products";$("products").innerHTML=list.length?list.map(p=>`<article class="card"><a href="product.html?id=${encodeURIComponent(p.id)}" style="display:block;color:inherit;text-decoration:none"><div class="photo">${(Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url)?`<img src="${safe(Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url)}" alt="${safe(p.name)}">`:"HAMD CURTAINS"}</div></a><div class="info"><small>${safe(p.category)} ${p.color?"· "+safe(p.color):""}</small><h3 data-full-title="${safe(p.name)}" tabindex="0" title="${safe(p.name)}">${safe(p.name)}</h3><p>${safe(p.description||"Premium ready-made curtain design.")}</p><div class="price">${cash(p.price)}${Number(p.stock||0)<=0?" · OUT OF STOCK":""}</div></div><a class="details-link" href="product.html?id=${encodeURIComponent(p.id)}"><span>View product details</span><span class="arrow" aria-hidden="true">→</span></a><button class="add" ${Number(p.stock||0)<=0?"disabled style=\"opacity:.5;cursor:not-allowed\"":""} onclick="add(&quot;${safe(p.id)}&quot;)">${Number(p.stock||0)<=0?"Out of stock":"Add to cart"}</button></article>`).join(""):'<div class="empty">No products found. Try another search.</div>';}
 function saveCart(){localStorage.setItem("hamd_cart",JSON.stringify(cart));$("count").textContent=cart.reduce((s,p)=>s+p.qty,0);if($("mobileCount"))$("mobileCount").textContent=$("count").textContent;}
