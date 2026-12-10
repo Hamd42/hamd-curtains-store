@@ -167,10 +167,68 @@ footer{padding:0 22px;background:linear-gradient(115deg,#090908 0%,#19160f 55%,#
 .category-reset-wrap{text-align:center;margin:14px 0 4px}.category-reset{border:0;background:transparent;color:#98743c;text-decoration:underline;text-underline-offset:4px;font-size:12px;font-weight:700;padding:7px 12px;cursor:pointer}.category-reset:hover{color:#5f4724}.tile-mark{font-size:9px;letter-spacing:.15em;color:#a17b40;margin-bottom:10px}.category-tile strong{font:700 17px Georgia;position:relative}.category-tile small{font-size:10px;color:#82796b;margin-top:5px}.tile-arrow{position:absolute;right:13px;bottom:12px;color:#98733a;font-size:16px}
 @media(max-width:850px){.category-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.category-browse{margin:22px 0}.category-heading h3{font-size:21px}.category-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-tile{min-height:104px;padding:12px}.category-tile strong{font-size:16px}}
 
+
+/* 2026 editorial luxury homepage refresh */
+.hero-editorial{background:#f4f0e8;color:#1b1914;overflow:hidden;position:relative;border-bottom:1px solid #e7dfd1}
+.hero-editorial:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 45%,#e7dcc8 0%,#f4f0e8 48%,#f8f5ef 100%);pointer-events:none}
+.hero-editorial .hero-in{max-width:1240px;min-height:610px;padding:68px 28px 76px;grid-template-columns:.92fr 1.08fr;gap:54px;position:relative;z-index:1}
+.hero-copy{padding:22px 0 18px;max-width:550px}
+.hero-kicker{display:flex;align-items:center;gap:11px;color:#8d6b35;font-size:10px;font-weight:800;letter-spacing:.23em}
+.hero-kicker>span{width:28px;height:1px;background:#b18a42}
+.hero-editorial h1{color:#1c1a15;font:600 clamp(54px,6.3vw,86px)/.99 "Playfair Display",Georgia,serif;letter-spacing:-.055em;margin:27px 0 22px}
+.hero-editorial h1 em{color:#a27a3d;font-style:italic}
+.hero-editorial .hero-copy>p{max-width:440px;color:#6e675b;font-size:15px;line-height:1.9;margin:0 0 30px}
+.hero-actions{display:flex;align-items:center;gap:23px;flex-wrap:wrap}
+.hero-editorial .hero-primary{background:#1b1a16;color:#f4dfb2;border:1px solid #1b1a16;border-radius:3px;padding:16px 21px;min-height:52px;font-size:12px;letter-spacing:.02em;box-shadow:0 8px 20px #17161218}
+.hero-primary span{font-size:17px;margin-left:9px}
+.hero-editorial .hero-primary:hover{background:#3a3020}
+.hero-secondary{color:#4f4739;text-decoration:none;font-size:12px;font-weight:700;border-bottom:1px solid #b9a47f;padding:8px 0}
+.hero-secondary span{color:#a27a3d;margin-left:7px}
+.hero-note{display:flex;align-items:center;gap:11px;margin-top:56px;color:#938875;font-size:9px;font-weight:800;letter-spacing:.2em}
+.hero-note-line{width:35px;height:1px;background:#b99558}
+.hero-visual{position:relative;justify-self:stretch;min-width:0;padding:0 20px 25px 0}
+.hero-image-frame{height:475px;max-width:590px;margin-left:auto;overflow:hidden;position:relative;background:#e7dfd1;border:1px solid #d7c9b0;box-shadow:18px 18px 0 #d9cbb5}
+.hero-image-frame:after{content:"";position:absolute;inset:13px;border:1px solid #ffffff80;pointer-events:none}
+.hero-image-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.hero-image-frame:hover img{transform:scale(1.055)}
+.hero-image-label{position:absolute;left:-18px;bottom:0;background:#fffdf8;color:#262116;padding:17px 23px;min-width:205px;box-shadow:0 12px 35px #2b21141c;border:1px solid #e8dfd0}
+.hero-image-label span{display:block;color:#9b783f;font-size:8px;font-weight:800;letter-spacing:.2em;margin-bottom:7px}
+.hero-image-label b{font:600 17px "Playfair Display",Georgia,serif}
+.hero-image-index{position:absolute;right:0;top:15px;color:#786b56;font-size:10px;font-weight:800;letter-spacing:.12em}
+.hero-image-index span{color:#b9a98f;margin:0 5px}
+.home-assurance{max-width:1180px;margin:0 auto;padding:23px 25px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-bottom:1px solid #e6ded1}
+.home-assurance>div{display:flex;align-items:center;justify-content:center;gap:13px;padding:6px 12px}
+.assurance-mark{width:34px;height:34px;border:1px solid #d7c6a5;border-radius:50%;display:grid;place-items:center;color:#98743c;font-size:17px;flex:0 0 34px}
+.home-assurance b{display:block;color:#312b20;font:600 13px "DM Sans",sans-serif}
+.home-assurance small{display:block;color:#8a8173;font-size:10px;margin-top:4px}
+@media(max-width:850px){.hero-editorial .hero-in{min-height:0;gap:30px;padding:54px 22px 62px}.hero-editorial h1{font-size:clamp(48px,7vw,66px)}.hero-image-frame{height:370px}.hero-note{margin-top:36px}}
+@media(max-width:650px){.hero-editorial .hero-in{grid-template-columns:1fr;padding:43px 19px 43px;gap:28px}.hero-copy{padding:0}.hero-editorial h1{font-size:clamp(49px,12vw,66px);margin:20px 0 16px}.hero-editorial .hero-copy>p{font-size:13px;line-height:1.8;margin-bottom:22px}.hero-actions{gap:15px}.hero-editorial .hero-primary{padding:14px 16px;min-height:48px}.hero-note{margin-top:27px}.hero-visual{padding:0 13px 19px 0}.hero-image-frame{height:clamp(245px,72vw,350px);max-width:none;box-shadow:12px 12px 0 #d9cbb5}.hero-image-label{left:-5px;padding:13px 16px;min-width:175px}.hero-image-label b{font-size:15px}.hero-image-index{right:0;top:8px}.home-assurance{padding:14px 12px;gap:4px}.home-assurance>div{justify-content:flex-start;gap:7px;padding:5px 3px}.assurance-mark{width:27px;height:27px;flex-basis:27px;font-size:13px}.home-assurance b{font-size:10px}.home-assurance small{font-size:8px;line-height:1.35}}
+@media(max-width:370px){.home-assurance{grid-template-columns:1fr;gap:7px}.home-assurance>div{justify-content:flex-start;padding-left:16px}.hero-actions{align-items:flex-start;flex-direction:column;gap:10px}}
+
 </style></head><body>
 <div class="top">PREMIUM READY-MADE CURTAINS · SAHIWAL, PAKISTAN</div>
 <header><div class="nav"><a class="brand" href="#"><span class="logo">H</span><span><b>HAMD CURTAINS</b><small>SAHIWAL · ELEGANCE FOR EVERY HOME</small></span></a><div><a class="link" href="#shop">Shop</a><a class="link" href="orders.html">My Orders / Track Order</a><a class="link" href="#contact">Contact</a><button class="btn" id="cartOpen">Cart (<span id="count">0</span>)</button></div></div></header>
-<section class="hero"><div class="hero-in"><div><div class="eyebrow">ELEGANCE FOR EVERY HOME</div><h1>Dress your windows.<br><em>Transform your home.</em></h1><p>Discover beautiful ready-made curtains, thoughtfully selected to bring warmth, style and comfort to your space.</p><a class="btn" href="#shop">Explore collection</a> <a class="btn" style="background:transparent;color:#f4e5c6;border:1px solid #9b7d49" href="https://maps.app.goo.gl/QZJLaRjZ9uzWRJdv7" target="_blank">Visit our shop</a></div><div class="art"><img src="hero-curtains.jpeg.jpeg" alt="Elegant burgundy velvet curtains with embroidered white net curtains"></div></div></section>
+<section class="hero hero-editorial">
+ <div class="hero-in">
+  <div class="hero-copy">
+   <div class="hero-kicker"><span></span> HAMD CURTAINS · SAHIWAL</div>
+   <h1>Make room<br>for <em>beautiful.</em></h1>
+   <p>Thoughtfully selected ready-made curtains and home essentials that bring warmth, character and a little more beauty to your everyday spaces.</p>
+   <div class="hero-actions"><a class="btn hero-primary" href="#shop">Explore the collection <span>↗</span></a><a class="hero-secondary" href="https://maps.app.goo.gl/QZJLaRjZ9uzWRJdv7" target="_blank" rel="noopener noreferrer">Visit our Sahiwal store <span>↗</span></a></div>
+   <div class="hero-note"><span class="hero-note-line"></span><span>CURATED FOR YOUR HOME</span></div>
+  </div>
+  <div class="hero-visual">
+   <div class="hero-image-frame"><img src="hero-curtains.jpeg.jpeg" alt="Elegant burgundy velvet curtains with embroidered white net curtains"></div>
+   <div class="hero-image-label"><span>THE HAMD EDIT</span><b>Details make a home.</b></div>
+   <div class="hero-image-index">01 <span>/</span> 01</div>
+  </div>
+ </div>
+</section>
+<div class="home-assurance" aria-label="Hamd Curtains shopping highlights">
+ <div><span class="assurance-mark">✳</span><span><b>Ready-made styles</b><small>Beautiful designs for your space</small></span></div>
+ <div><span class="assurance-mark">⌂</span><span><b>Based in Sahiwal</b><small>Visit our local store</small></span></div>
+ <div><span class="assurance-mark">↗</span><span><b>Shop online</b><small>Browse and order with ease</small></span></div>
+</div>
 <main id="shop" class="wrap"><div class="heading"><div><div class="eyebrow" style="color:#98743c">THE HAMD COLLECTION</div><h2>Find your perfect curtains</h2></div><p>Browse designs made for your home.</p></div>
 <div class="tools filter-tools"><input id="search" placeholder="Search by product, colour or design…"><select id="colorFilter" aria-label="Filter by colour"><option value="">All colours</option></select><select id="stockFilter" aria-label="Filter by availability"><option value="all">All products</option><option value="in">In stock only</option><option value="out">Out of stock</option></select><select id="sort" aria-label="Sort products"><option value="new">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><div class="price-filter"><span>Price range</span><label>Rs. <input id="minPrice" type="number" min="0" placeholder="Min" aria-label="Minimum price"></label><label>to Rs. <input id="maxPrice" type="number" min="0" placeholder="Max" aria-label="Maximum price"></label><button type="button" id="clearFilters">Clear filters</button></div><div class="filter-count" id="filterCount" aria-live="polite"></div>
 <section class="category-browse" aria-label="Browse curtain categories"><div class="category-heading"><span>EXPLORE THE COLLECTION</span><h3>Shop by style</h3><p>Choose a style to find designs that suit your home.</p></div>
