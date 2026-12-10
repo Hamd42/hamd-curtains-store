@@ -399,6 +399,58 @@ main.wrap{padding:45px 15px 52px}.collection-heading{display:block;margin-bottom
  .hero-image-frame img{transition:opacity .2s ease!important}
 }
 
+
+/* Final polish: editorial crossfade, slow camera drift and progress indicators */
+.hero-image-frame{overflow:hidden;background:#d7c9b4}
+.hero-image-frame:before{
+ content:"";position:absolute;inset:-2px;z-index:2;pointer-events:none;
+ background:linear-gradient(105deg,transparent 0%,#fff0 34%,#fff5 49%,#fff0 64%,transparent 100%);
+ transform:translateX(-130%);opacity:0;
+}
+.hero-image-frame img#heroSlideImage{
+ display:block;width:100%;height:100%;object-fit:cover;
+ opacity:1;filter:none;will-change:transform,opacity;
+ transform:scale(1.02);
+ transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),filter 1.35s ease;
+ animation:none;
+}
+.hero-image-frame img#heroSlideImage.slide-arrive{
+ animation:hamdCurtainCamera 6.4s cubic-bezier(.22,.61,.36,1) both;
+}
+.hero-image-frame img#heroSlideImage.is-changing{
+ opacity:0!important;filter:blur(5px)!important;
+}
+.hero-image-frame:after{
+ inset:16px;border:1px solid #fff9;
+ box-shadow:inset 0 0 45px #17130d0a;
+ transition:inset .7s ease,border-color .7s ease;
+}
+.hero-image-frame:hover:after{inset:23px;border-color:#fff}
+.hero-image-frame:hover img#heroSlideImage{filter:saturate(1.06)}
+.hero-image-frame:has(img.slide-arrive):before{animation:hamdSoftLightSweep 1.7s ease .12s both}
+.hero-slide-shade{background:linear-gradient(0deg,#100e0a45 0%,transparent 42%,#100e0a0b 100%)}
+.hero-slide-dots{right:30px;bottom:28px;align-items:center;gap:8px}
+.hero-slide-dots button{width:5px;height:5px;background:#fff9;transition:width .35s ease,background .35s ease,transform .35s ease}
+.hero-slide-dots button.active{width:30px;height:4px;border-radius:5px;background:#f3d9a5;transform:scaleY(1.15)}
+.hero-image-label{transition:transform .45s ease,box-shadow .45s ease}
+.hero-visual:hover .hero-image-label{transform:translateY(-5px);box-shadow:0 18px 42px #2b21142a}
+.hero-roundel{transform-origin:center;transition:box-shadow .4s ease}
+.hero-visual:hover .hero-roundel{box-shadow:0 12px 28px #392b1848}
+@keyframes hamdCurtainCamera{
+ 0%{transform:scale(1.09) translate3d(-1.2%,.3%,0);filter:saturate(.94)}
+ 100%{transform:scale(1.025) translate3d(1.2%,-.3%,0);filter:saturate(1.04)}
+}
+@keyframes hamdSoftLightSweep{
+ 0%{opacity:0;transform:translateX(-130%)}
+ 18%{opacity:1}
+ 100%{opacity:0;transform:translateX(130%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-image-frame img#heroSlideImage.slide-arrive{animation:none!important;transform:none!important}
+ .hero-image-frame:has(img.slide-arrive):before{animation:none!important}
+ .hero-image-frame:after,.hero-image-label{transition:none!important}
+}
+
 </style></head><body>
 <div class="top" id="top">PREMIUM READY-MADE CURTAINS · SAHIWAL, PAKISTAN</div>
 <header><div class="nav"><a class="brand" href="#"><span class="logo">H</span><span><b>HAMD CURTAINS</b><small>SAHIWAL · ELEGANCE FOR EVERY HOME</small></span></a><div><a class="link" href="#shop">Shop</a><a class="link" href="orders.html">My Orders / Track Order</a><a class="link" href="#contact">Contact</a><button class="btn" id="cartOpen">Cart (<span id="count">0</span>)</button></div></div></header>
