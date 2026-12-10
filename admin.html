@@ -33,13 +33,15 @@ body{-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse at 50
 .productrow img{border-radius:8px}
 .msg{border-radius:8px;line-height:1.6}
 .report-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}.report-products{margin-top:22px;padding-top:17px;border-top:1px solid #eee7dc}.report-products h3{font:700 17px Georgia;margin:0 0 12px}.top-product{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0ebe3;font-size:13px}.top-product:last-child{border-bottom:0}.top-product strong{white-space:nowrap;color:#6e542b}@media(max-width:600px){.wrap{margin:20px auto}.panel{padding:17px}.login{padding:22px}.brand{font-size:18px}.report-stats{grid-template-columns:1fr 1fr}}
+.hero-admin-row{display:grid;grid-template-columns:112px 1fr auto;gap:14px;align-items:center;border:1px solid #e5ded2;border-radius:10px;padding:11px;margin-top:10px}.hero-admin-row img{width:112px;height:76px;object-fit:cover;border-radius:7px;background:#eee}.hero-admin-row strong{font:700 15px Georgia}.hero-admin-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hero-arrow{min-width:38px;padding:8px}.hero-position{font-size:11px;color:#777;margin-top:5px}@media(max-width:600px){.hero-admin-row{grid-template-columns:76px 1fr}.hero-admin-row img{width:76px;height:66px}.hero-admin-actions{grid-column:1/-1;justify-content:flex-start}}
+
 
 </style></head><body>
 <div class="top"><div class="brand">HAMD CURTAINS<small>SAHIWAL · ORDER MANAGEMENT</small></div><button id="signout" class="btn secondary hidden">Sign out</button></div>
 <main class="wrap">
 <section id="login" class="panel login"><h1 class="h">Admin login</h1><p class="muted">Sign in with your shop administrator account to view and manage customer orders.</p><form id="loginform" method="post"><div class="field"><label>Email</label><input name="email" type="email" value="hamdmarts.info@gmail.com" required autocomplete="username"></div><div class="field"><label>Password</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn" style="width:100%">Sign in</button></form><button type="button" id="forgotPassword" class="btn secondary" style="width:100%;margin-top:10px">Forgot password?</button><div id="loginmsg" class="msg hidden"></div></section><section id="resetPanel" class="panel login hidden"><h1 class="h">Set a new password</h1><p class="muted">Enter and confirm your new administrator password.</p><form id="resetForm"><div class="field"><label>New password</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div><div class="field"><label>Confirm new password</label><input name="confirm_password" type="password" minlength="8" required autocomplete="new-password"></div><button class="btn" style="width:100%">Update password</button></form><div id="resetmsg" class="msg hidden"></div></section>
 <section id="dashboard" class="hidden"><div class="row" style="margin-bottom:18px"><div><h1 class="h">Orders dashboard</h1><p class="muted">Review new orders, contact customers and update their order status.</p></div><button id="refresh" class="btn">Refresh orders</button></div>
-<div class="tabs"><button class="tabbtn active" data-tab="ordersTab">Orders</button><button class="tabbtn" data-tab="productsTab">Products & Inventory</button></div><div id="ordersTab"><div class="panel stats"><div class="stat"><strong id="productcount">—</strong><span>Total products</span></div><div class="stat"><strong id="allcount">0</strong><span>Total orders</span></div><div class="stat"><strong id="newcount">0</strong><span>New orders</span></div><div class="stat"><strong id="activecount">0</strong><span>In progress</span></div><div class="stat"><strong id="salesvalue">Rs. 0</strong><span>Order value · excludes cancelled</span></div></div>
+<div class="tabs"><button class="tabbtn active" data-tab="ordersTab">Orders</button><button class="tabbtn" data-tab="productsTab">Products & Inventory</button><button class="tabbtn" data-tab="heroTab">Hero Images</button></div><div id="ordersTab"><div class="panel stats"><div class="stat"><strong id="productcount">—</strong><span>Total products</span></div><div class="stat"><strong id="allcount">0</strong><span>Total orders</span></div><div class="stat"><strong id="newcount">0</strong><span>New orders</span></div><div class="stat"><strong id="activecount">0</strong><span>In progress</span></div><div class="stat"><strong id="salesvalue">Rs. 0</strong><span>Order value · excludes cancelled</span></div></div>
 <section class="panel" id="salesReport"><div class="row"><div><h2 class="h" style="font-size:23px">Sales report</h2><p class="muted">Review order activity and product performance for a selected period.</p></div><select id="reportPeriod" class="status" aria-label="Sales report period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="all">All time</option></select></div><div class="stats report-stats"><div class="stat"><strong id="reportOrders">0</strong><span>Orders in period</span></div><div class="stat"><strong id="reportValue">Rs. 0</strong><span>Order value · excludes cancelled</span></div><div class="stat"><strong id="reportDelivered">Rs. 0</strong><span>Delivered order value</span></div><div class="stat"><strong id="reportAverage">Rs. 0</strong><span>Average order value</span></div></div><div class="report-products"><h3>Top products</h3><div id="topProducts" class="muted">No product sales yet.</div></div></section><div class="row" style="margin:18px 0"><h2 class="h" style="font-size:23px">Customer orders</h2><select id="filter" class="status"><option value="all">All orders</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="processing">Processing</option><option value="dispatched">Dispatched</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
 <div id="orders" class="orders"><div class="panel empty">Loading orders…</div></div><div id="dashmsg" class="msg hidden"></div></div>
 <div id="productsTab" class="hidden">
@@ -58,6 +60,17 @@ body{-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse at 50
 </form><div id="productmsg" class="msg hidden"></div></div>
 <div class="panel"><div class="row"><h2 class="h" style="font-size:23px">Your products</h2><button class="btn secondary" id="refreshProducts">Refresh products</button></div><div id="productlist" class="productlist"><div class="empty">Loading products…</div></div></div>
 </div>
+<div id="heroTab" class="hidden">
+ <div class="panel">
+  <div class="row"><div><h2 class="h" style="font-size:23px">Homepage hero images</h2><p class="muted">Manage the slideshow independently. These images will not be added to your product collection.</p></div><span class="stockbadge">AUTO-ROTATES</span></div>
+  <form id="heroImageForm" class="productform">
+   <div class="field wide"><label>Add a new hero image</label><input id="heroImageFile" type="file" accept="image/*" required><small class="muted">Choose a high-quality curtain photo. Maximum 8 MB per image.</small></div>
+   <div class="wide"><button class="btn" id="heroUploadBtn" type="submit">Upload hero image</button></div>
+  </form>
+  <div id="heroMsg" class="msg hidden"></div>
+ </div>
+ <div class="panel"><div class="row"><div><h2 class="h" style="font-size:23px">Slideshow order</h2><p class="muted">Use the arrows to change the order. The first image appears first.</p></div><button class="btn secondary" id="refreshHeroImages" type="button">Refresh images</button></div><div id="heroImageList" class="productlist"><div class="empty">Loading hero images…</div></div></div>
+</div>
 </section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script><script>
 const SUPABASE_URL="https://jyuzidyvjrdrymcqdxre.supabase.co";
@@ -65,7 +78,7 @@ const SUPABASE_ANON_KEY="sb_publishable_TOXmAdnvVpYRZA1FG0rw3g_XpNaMLBy";
 const ADMIN_EMAIL="hamdmarts.info@gmail.com";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);let allOrders=[],allProducts=[],editingImageUrl="";
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("ordersTab").classList.toggle("hidden",b.dataset.tab!=="ordersTab");$("productsTab").classList.toggle("hidden",b.dataset.tab!=="productsTab");if(b.dataset.tab==="productsTab")loadProducts()});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("ordersTab").classList.toggle("hidden",b.dataset.tab!=="ordersTab");$("productsTab").classList.toggle("hidden",b.dataset.tab!=="productsTab");if(b.dataset.tab==="productsTab")loadProducts();if(b.dataset.tab==="heroTab")loadHeroImages()});
 
 function money(n){return "Rs. "+Number(n||0).toLocaleString("en-PK")}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -111,6 +124,53 @@ function renderSalesReport(){
 }
 function renderOrders(){let filter=$("filter").value,rows=allOrders.filter(o=>filter==="all"||(o.status||"new")===filter);$("orders").innerHTML=rows.length?rows.map(o=>{let items=Array.isArray(o.items)?o.items.map(i=>esc(i.name)+" × "+esc(i.quantity)+" — "+money(i.unit_price*i.quantity)).join("<br>"):"";let date=o.created_at?new Date(o.created_at).toLocaleString("en-PK"):"";return '<article class="order"><div class="row"><div><h3>Order #'+esc(String(o.id).slice(0,8))+'</h3><span class="muted">'+esc(date)+'</span></div><strong>'+money(o.total)+'</strong></div><div class="ordergrid"><div><b>Customer</b>'+esc(o.customer_name)+'</div><div><b>Phone</b><a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a> · <a href="https://wa.me/92'+esc(String(o.phone).replace(/\D/g,"").replace(/^0/,""))+'" target="_blank">WhatsApp</a></div><div><b>Delivery address</b>'+esc(o.address)+', '+esc(o.city)+'</div><div><b>Payment</b>'+esc(o.payment_method)+'</div></div><div class="items">'+items+'</div>'+(o.notes?'<p class="muted"><b>Customer note:</b> '+esc(o.notes)+'</p>':'')+'<div class="row"><label style="font-size:12px;font-weight:700">Order status<br><select class="status" data-status="'+esc(o.id)+'"><option value="new" '+((o.status||"new")==="new"?"selected":"")+'>New</option><option value="confirmed" '+(o.status==="confirmed"?"selected":"")+'>Confirmed</option><option value="processing" '+(o.status==="processing"?"selected":"")+'>Processing</option><option value="dispatched" '+(o.status==="dispatched"?"selected":"")+'>Dispatched</option><option value="delivered" '+(o.status==="delivered"?"selected":"")+'>Delivered</option><option value="cancelled" '+(o.status==="cancelled"?"selected":"")+'>Cancelled</option></select></label><button class="btn" data-save="'+esc(o.id)+'">Save status</button></div></article>'}).join(""):'<div class="panel empty">No orders in this category yet.</div>';document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>saveStatus(b.dataset.save))}
 async function saveStatus(id){let select=document.querySelector('[data-status="'+CSS.escape(id)+'"]');if(!select)return;let {error}=await db.from("orders").update({status:select.value}).eq("id",id);if(error){showMsg("dashmsg","Could not update status: "+error.message,true);return}showMsg("dashmsg","Order status updated.");await loadOrders()}
+
+
+// Dedicated homepage hero slideshow manager (separate from product images).
+let heroImages=[];
+async function loadHeroImages(){
+ $("heroImageList").innerHTML='<div class="empty">Loading hero images…</div>';
+ const {data,error}=await db.from("hero_slides").select("*").order("sort_order",{ascending:true});
+ if(error){showMsg("heroMsg","Could not load hero images. Please run hero-images-setup.sql in Supabase SQL Editor. Details: "+error.message,true);$("heroImageList").innerHTML='<div class="empty">Hero image setup is required.</div>';return;}
+ heroImages=data||[];renderHeroImages();
+}
+function renderHeroImages(){
+ $("heroImageList").innerHTML=heroImages.length?heroImages.map((item,i)=>'<article class="hero-admin-row"><img src="'+esc(item.image_url)+'" alt="Hero slide '+(i+1)+'"><div><strong>Hero image '+(i+1)+'</strong><div class="hero-position">Position '+(i+1)+' of '+heroImages.length+'</div></div><div class="hero-admin-actions"><button type="button" class="btn small secondary hero-arrow" data-hero-up="'+esc(item.id)+'" aria-label="Move image up" '+(i===0?'disabled':'')+'>↑</button><button type="button" class="btn small secondary hero-arrow" data-hero-down="'+esc(item.id)+'" aria-label="Move image down" '+(i===heroImages.length-1?'disabled':'')+'>↓</button><button type="button" class="btn small" data-hero-delete="'+esc(item.id)+'">Remove</button></div></article>').join(""):'<div class="empty">No hero images yet. Upload your first curtain image above.</div>';
+ document.querySelectorAll("[data-hero-up]").forEach(b=>b.onclick=()=>moveHeroImage(b.dataset.heroUp,-1));
+ document.querySelectorAll("[data-hero-down]").forEach(b=>b.onclick=()=>moveHeroImage(b.dataset.heroDown,1));
+ document.querySelectorAll("[data-hero-delete]").forEach(b=>b.onclick=()=>deleteHeroImage(b.dataset.heroDelete));
+}
+async function moveHeroImage(id,delta){
+ const from=heroImages.findIndex(x=>String(x.id)===String(id)),to=from+delta;if(from<0||to<0||to>=heroImages.length)return;
+ const reordered=[...heroImages];[reordered[from],reordered[to]]=[reordered[to],reordered[from]];
+ for(let i=0;i<reordered.length;i++){const {error}=await db.from("hero_slides").update({sort_order:i+1}).eq("id",reordered[i].id);if(error){showMsg("heroMsg","Could not change image order: "+error.message,true);await loadHeroImages();return;}}
+ heroImages=reordered.map((x,i)=>({...x,sort_order:i+1}));renderHeroImages();showMsg("heroMsg","Hero image order updated.");
+}
+async function deleteHeroImage(id){
+ const item=heroImages.find(x=>String(x.id)===String(id));if(!item||!confirm("Remove this image from the homepage slideshow?"))return;
+ const {error}=await db.from("hero_slides").delete().eq("id",id);if(error){showMsg("heroMsg","Could not remove image: "+error.message,true);return;}
+ if(item.storage_path){const {error:storageError}=await db.storage.from("product-images").remove([item.storage_path]);if(storageError)console.warn("Hero image removed from slideshow but storage cleanup failed:",storageError);}
+ for(let i=0;i<heroImages.length;i++){const remaining=heroImages[i];if(String(remaining.id)!==String(id))await db.from("hero_slides").update({sort_order:i+1}).eq("id",remaining.id);}
+ showMsg("heroMsg","Hero image removed.");await loadHeroImages();
+}
+$("heroImageForm").onsubmit=async e=>{
+ e.preventDefault();const file=$("heroImageFile").files[0],btn=$("heroUploadBtn");if(!file)return;
+ if(!file.type.startsWith("image/")){showMsg("heroMsg","Please choose an image file.",true);return;}
+ if(file.size>8*1024*1024){showMsg("heroMsg","Image must be smaller than 8 MB.",true);return;}
+ btn.disabled=true;btn.textContent="Uploading…";
+ try{
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const path="hero-slides/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+  const {error:uploadError}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});if(uploadError)throw uploadError;
+  const imageUrl=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+  const nextOrder=heroImages.reduce((m,x)=>Math.max(m,Number(x.sort_order)||0),0)+1;
+  const {error}=await db.from("hero_slides").insert({image_url:imageUrl,storage_path:path,sort_order:nextOrder});
+  if(error){await db.storage.from("product-images").remove([path]);throw error;}
+  e.target.reset();showMsg("heroMsg","Hero image uploaded and added to the slideshow.");await loadHeroImages();
+ }catch(err){showMsg("heroMsg","Could not upload hero image: "+(err.message||String(err)),true);}
+ finally{btn.disabled=false;btn.textContent="Upload hero image";}
+};
+$("refreshHeroImages").onclick=loadHeroImages;
 
 async function loadProducts(){ $("productlist").innerHTML='<div class="empty">Loading products…</div>';let {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});if(error){showMsg("productmsg","Could not load products: "+error.message,true);return}allProducts=data||[];renderProducts()}
 function renderProducts(){let low=allProducts.filter(p=>Number(p.stock||0)<=5);let warning=low.length?'<div class="msg">Low stock alert: '+low.length+' product(s) have 5 or fewer items.</div>':""; $("productlist").innerHTML=warning+(allProducts.length?allProducts.map(p=>'<article class="productrow"><img src="'+esc(p.image_url||"")+'" alt=""><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.category)+' · '+esc(p.color||"No colour")+' · '+money(p.price)+'</p><p>Stock: '+esc(p.stock)+' <span class="stockbadge '+(Number(p.stock||0)<=0?"out":Number(p.stock)<=5?"low":"")+'">'+(Number(p.stock||0)<=0?"OUT OF STOCK":Number(p.stock)<=5?"LOW STOCK":"")+'</span> · '+(p.is_active?"Visible on shop":"Hidden from shop")+'</p></div><div class="productactions"><button class="btn small secondary" data-edit="'+esc(p.id)+'">Edit</button><button class="btn small secondary" data-toggle="'+esc(p.id)+'">'+(p.is_active?"Hide":"Show")+'</button><button class="btn small" data-delete="'+esc(p.id)+'">Delete</button></div></article>').join(""):'<div class="empty">No products yet. Add your first product above.</div>');document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggleProduct(b.dataset.toggle));document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteProduct(b.dataset.delete))}
