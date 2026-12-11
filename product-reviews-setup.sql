@@ -10,6 +10,10 @@ create table if not exists public.product_reviews (
  created_at timestamptz not null default now()
 );
 create index if not exists product_reviews_product_status_idx on public.product_reviews(product_id,status,created_at desc);
+-- Explicit table privileges are required in addition to RLS policies.
+grant select, insert on table public.product_reviews to anon, authenticated;
+grant update on table public.product_reviews to authenticated;
+
 alter table public.product_reviews enable row level security;
 drop policy if exists "Public can read approved product reviews" on public.product_reviews;
 create policy "Public can read approved product reviews" on public.product_reviews for select to anon, authenticated using(status='approved');
