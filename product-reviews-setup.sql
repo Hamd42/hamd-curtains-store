@@ -27,8 +27,9 @@ create policy "Shop admin can moderate product reviews" on public.product_review
 
 -- Verified-purchase review migration for Hamd Curtains Sahiwal.
 alter table public.product_reviews add column if not exists order_id uuid references public.orders(id) on delete set null;
+alter table public.product_reviews add column if not exists verified_purchase boolean not null default false;
 create unique index if not exists product_reviews_one_per_order_product on public.product_reviews(order_id,product_id) where order_id is not null;
-update public.product_reviews set status='rejected' where order_id is null and status <> 'rejected';
+update public.product_reviews set status='rejected', verified_purchase=false where order_id is null and status <> 'rejected';
 drop policy if exists "Customers can submit pending product reviews" on public.product_reviews;
 revoke insert on table public.product_reviews from anon, authenticated;
 create or replace function public.submit_verified_product_review(p_order_id uuid,p_phone text,p_product_id uuid,p_rating integer,p_review_text text)
@@ -42,7 +43,7 @@ begin
  if not found then raise exception 'Could not find a matching order. Check your tracking number and checkout phone number.'; end if;
  if lower(coalesce(v_order.status,''))='cancelled' then raise exception 'This order was cancelled and cannot be used for a product review.'; end if;
  if not exists(select 1 from jsonb_array_elements(coalesce(v_order.items,'[]'::jsonb)) item where item->>'product_id'=p_product_id::text) then raise exception 'This order does not contain the product being reviewed.'; end if;
- insert into public.product_reviews(product_id,order_id,customer_name,rating,review_text,status) values(p_product_id,v_order.id,coalesce(nullif(trim(v_order.customer_name),''),'Verified customer'),p_rating,trim(p_review_text),'pending') returning id into v_review_id;
+ insert into public.product_reviews(product_id,order_id,verified_purchase,customer_name,rating,review_text,status) values(p_product_id,v_order.id,true,coalesce(nullif(trim(v_order.customer_name),''),'Verified customer'),p_rating,trim(p_review_text),'pending') returning id into v_review_id;
  return v_review_id;
 exception when unique_violation then raise exception 'A review for this product has already been submitted with this order.';
 end; $$;
