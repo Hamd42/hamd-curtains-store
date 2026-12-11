@@ -1,0 +1,141 @@
+-- Hamd Curtains: product colour variants, per-colour photos and stock
+-- Run once in Supabase SQL Editor. Existing products/orders are preserved.
+
+alter table public.products
+  add column if not exists variants jsonb not null default '[]'::jsonb;
+
+alter table public.products
+  drop constraint if exists products_variants_is_array;
+alter table public.products
+  add constraint products_variants_is_array
+  check (jsonb_typeof(variants) = 'array');
+
+create or replace function public.place_customer_order(
+  p_customer_name text,
+  p_phone text,
+  p_address text,
+  p_city text,
+  p_payment_method text,
+  p_notes text,
+  p_items jsonb
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_item record;
+  v_product public.products%rowtype;
+  v_items jsonb := '[]'::jsonb;
+  v_total numeric(12,2) := 0;
+  v_order_id uuid;
+  v_qty integer;
+  v_variant jsonb;
+  v_new_variants jsonb;
+  v_variant_id text;
+  v_variant_color text;
+  v_variant_images jsonb;
+  v_unit_price numeric(12,2);
+  v_line_image text;
+begin
+  if coalesce(trim(p_customer_name),'') = '' or coalesce(trim(p_phone),'') = ''
+     or coalesce(trim(p_address),'') = '' or coalesce(trim(p_city),'') = '' then
+    raise exception 'Please complete all required delivery details.';
+  end if;
+  if p_payment_method not in ('Cash on Delivery','JazzCash','Easypaisa','Bank Transfer') then
+    raise exception 'Invalid payment method.';
+  end if;
+  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
+    raise exception 'Your cart is empty.';
+  end if;
+
+  -- Lock product rows in stable order so concurrent checkouts cannot oversell.
+  for v_item in
+    select (item->>'product_id')::uuid as product_id,
+           coalesce(item->>'variant_id','') as variant_id,
+           sum((item->>'quantity')::integer)::integer as quantity
+    from jsonb_array_elements(p_items) as t(item)
+    group by (item->>'product_id')::uuid, coalesce(item->>'variant_id','')
+    order by (item->>'product_id')::uuid, coalesce(item->>'variant_id','')
+  loop
+    v_qty := v_item.quantity;
+    if v_qty is null or v_qty < 1 then raise exception 'Invalid product quantity.'; end if;
+
+    select * into v_product
+    from public.products
+    where id = v_item.product_id and is_active = true
+    for update;
+    if not found then
+      raise exception 'A product in your cart is no longer available. Please refresh the shop.';
+    end if;
+
+    v_variant_id := nullif(v_item.variant_id,'');
+    v_variant_color := null;
+    v_variant_images := '[]'::jsonb;
+    v_line_image := v_product.image_url;
+    v_unit_price := v_product.price;
+
+    if v_variant_id is not null then
+      select value into v_variant
+      from jsonb_array_elements(coalesce(v_product.variants,'[]'::jsonb))
+      where value->>'id' = v_variant_id;
+      if v_variant is null then
+        raise exception 'The selected colour for "%" is no longer available. Please refresh the product.', v_product.name;
+      end if;
+      if coalesce((v_variant->>'stock')::integer,0) < v_qty then
+        raise exception 'Not enough stock for "%" in colour "%". Only % item(s) remain.',
+          v_product.name, coalesce(v_variant->>'color','selected colour'), coalesce((v_variant->>'stock')::integer,0);
+      end if;
+      v_variant_color := v_variant->>'color';
+      v_variant_images := coalesce(v_variant->'images','[]'::jsonb);
+      v_line_image := coalesce(v_variant_images->>0,v_product.image_url);
+      v_new_variants := (
+        select jsonb_agg(
+          case when value->>'id'=v_variant_id
+            then jsonb_set(value,'{stock}',to_jsonb(coalesce((value->>'stock')::integer,0)-v_qty),true)
+            else value end
+        )
+        from jsonb_array_elements(coalesce(v_product.variants,'[]'::jsonb))
+      );
+      update public.products
+      set variants=coalesce(v_new_variants,'[]'::jsonb),
+          stock=coalesce((select sum(coalesce((value->>'stock')::integer,0)) from jsonb_array_elements(coalesce(v_new_variants,'[]'::jsonb))),0)
+      where id=v_product.id;
+    else
+      if jsonb_array_length(coalesce(v_product.variants,'[]'::jsonb)) > 0 then
+        raise exception 'Please select a colour for "%".', v_product.name;
+      end if;
+      if coalesce(v_product.stock,0) < v_qty then
+        raise exception 'Not enough stock for "%". Only % item(s) remain.',
+          v_product.name, coalesce(v_product.stock,0);
+      end if;
+      update public.products set stock=stock-v_qty where id=v_product.id;
+    end if;
+
+    v_total := v_total + (v_unit_price * v_qty);
+    v_items := v_items || jsonb_build_array(jsonb_build_object(
+      'product_id',v_product.id,
+      'variant_id',v_variant_id,
+      'name',v_product.name,
+      'color',v_variant_color,
+      'quantity',v_qty,
+      'unit_price',v_unit_price,
+      'image_url',v_line_image
+    ));
+  end loop;
+
+  insert into public.orders
+    (customer_name,phone,address,city,payment_method,notes,items,subtotal,total,status)
+  values
+    (trim(p_customer_name),trim(p_phone),trim(p_address),trim(p_city),
+     p_payment_method,nullif(trim(coalesce(p_notes,'')),''),v_items,v_total,v_total,'new')
+  returning id into v_order_id;
+
+  return jsonb_build_object('id',v_order_id,'items',v_items,'total',v_total);
+end;
+$$;
+
+revoke all on function public.place_customer_order(text,text,text,text,text,text,jsonb) from public;
+grant execute on function public.place_customer_order(text,text,text,text,text,text,jsonb) to anon, authenticated;
+notify pgrst, 'reload schema';
