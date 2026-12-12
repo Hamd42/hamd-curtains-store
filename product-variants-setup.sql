@@ -17,7 +17,8 @@ create or replace function public.place_customer_order(
   p_city text,
   p_payment_method text,
   p_notes text,
-  p_items jsonb
+  p_items jsonb,
+  p_payment_reference text
 )
 returns jsonb
 language plpgsql
@@ -38,6 +39,7 @@ declare
   v_variant_images jsonb;
   v_unit_price numeric(12,2);
   v_line_image text;
+  v_payment_reference text := nullif(trim(coalesce(p_payment_reference,'')), '');
 begin
   if coalesce(trim(p_customer_name),'') = '' or coalesce(trim(p_phone),'') = ''
      or coalesce(trim(p_address),'') = '' or coalesce(trim(p_city),'') = '' then
@@ -45,6 +47,12 @@ begin
   end if;
   if p_payment_method not in ('Cash on Delivery','JazzCash','Easypaisa','Bank Transfer') then
     raise exception 'Invalid payment method.';
+  end if;
+  if p_payment_method = 'JazzCash' and (v_payment_reference is null or length(v_payment_reference) < 6 or length(v_payment_reference) > 64) then
+    raise exception 'Enter a valid JazzCash transaction reference (6–64 characters).';
+  end if;
+  if p_payment_method <> 'JazzCash' and v_payment_reference is not null then
+    raise exception 'A JazzCash reference can only be submitted for JazzCash payment.';
   end if;
   if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
     raise exception 'Your cart is empty.';
@@ -126,16 +134,18 @@ begin
   end loop;
 
   insert into public.orders
-    (customer_name,phone,address,city,payment_method,notes,items,subtotal,total,status)
+    (customer_name,phone,address,city,payment_method,notes,items,subtotal,total,status,payment_reference,payment_status)
   values
     (trim(p_customer_name),trim(p_phone),trim(p_address),trim(p_city),
-     p_payment_method,nullif(trim(coalesce(p_notes,'')),''),v_items,v_total,v_total,'new')
+     p_payment_method,nullif(trim(coalesce(p_notes,'')),''),v_items,v_total,v_total,'new',v_payment_reference,
+     case when p_payment_method = 'JazzCash' then 'pending' else 'not_required' end)
   returning id into v_order_id;
 
   return jsonb_build_object('id',v_order_id,'items',v_items,'total',v_total);
 end;
 $$;
 
-revoke all on function public.place_customer_order(text,text,text,text,text,text,jsonb) from public;
-grant execute on function public.place_customer_order(text,text,text,text,text,text,jsonb) to anon, authenticated;
+revoke all on function public.place_customer_order(text,text,text,text,text,text,jsonb) from public, anon, authenticated;
+revoke all on function public.place_customer_order(text,text,text,text,text,text,jsonb,text) from public;
+grant execute on function public.place_customer_order(text,text,text,text,text,text,jsonb,text) to anon, authenticated;
 notify pgrst, 'reload schema';
