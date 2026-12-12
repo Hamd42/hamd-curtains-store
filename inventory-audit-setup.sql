@@ -101,4 +101,26 @@ create trigger products_stock_movement_audit
 after insert or update of stock, variants on public.products
 for each row execute function public.log_product_stock_movements();
 
+-- Record a one-time opening snapshot for stock that already exists before this audit was installed.
+insert into public.stock_movements(product_id,product_name,variant_id,variant_color,quantity_change,stock_before,stock_after)
+select p.id,p.name,v.value->>'id',v.value->>'color',
+       coalesce((v.value->>'stock')::integer,0),0,coalesce((v.value->>'stock')::integer,0)
+from public.products p
+cross join lateral jsonb_array_elements(coalesce(p.variants,'[]'::jsonb)) v(value)
+where coalesce((v.value->>'stock')::integer,0) > 0
+  and not exists (
+    select 1 from public.stock_movements m
+    where m.product_id=p.id and m.variant_id=v.value->>'id'
+  );
+
+insert into public.stock_movements(product_id,product_name,quantity_change,stock_before,stock_after)
+select p.id,p.name,coalesce(p.stock,0),0,coalesce(p.stock,0)
+from public.products p
+where jsonb_array_length(coalesce(p.variants,'[]'::jsonb))=0
+  and coalesce(p.stock,0)>0
+  and not exists (
+    select 1 from public.stock_movements m
+    where m.product_id=p.id and m.variant_id is null
+  );
+
 notify pgrst, 'reload schema';
