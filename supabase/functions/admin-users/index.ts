@@ -51,9 +51,10 @@ Deno.serve(async (request: Request) => {
       });
       if (error) throw error;
       const batch = data.users || [];
-      users.push(...batch.map((customer) => ({
+      users.push(...batch.filter((customer) => customer.email?.toLowerCase() !== "hamdmarts.info@gmail.com").map((customer) => ({
         id: customer.id,
         email: customer.email || "",
+        phone: String(customer.phone || customer.user_metadata?.phone || ""),
         name: String(customer.user_metadata?.full_name || customer.user_metadata?.name || ""),
         created_at: customer.created_at,
         last_sign_in_at: customer.last_sign_in_at || null,
