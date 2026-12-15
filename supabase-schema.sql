@@ -18,8 +18,9 @@ alter table public.products enable row level security;
 alter table public.orders enable row level security;
 drop policy if exists "Anyone can view active products" on public.products;
 create policy "Anyone can view active products" on public.products for select using(is_active=true);
-drop policy if exists "Customers can submit orders" on public.orders;
-create policy "Customers can submit orders" on public.orders for insert with check(customer_name<>'' and phone<>'' and address<>'' and city<>'' and jsonb_typeof(items)='array');
+-- Customers must create orders through the place_customer_order() function.
+-- Direct table inserts are intentionally not allowed.
+revoke insert on public.orders from anon, authenticated;
 -- Orders are not publicly readable. View them only in the Supabase owner dashboard.
 
 -- Private order access for the shop administrator only.
