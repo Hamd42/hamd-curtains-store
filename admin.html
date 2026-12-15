@@ -287,7 +287,32 @@ function renderOrders(){
 }
 async function savePaymentStatus(id){let select=document.querySelector('[data-payment-status="'+CSS.escape(id)+'"]');if(!select)return;const order=allOrders.find(o=>String(o.id)===String(id));if(select.value==="verified"){if(!order?.payment_reference){showMsg("dashmsg","This order has no transaction reference. Do not mark it as paid.",true);return;}if(!confirm("Only approve after checking your JazzCash account history and confirming the exact amount and transaction reference were received. Approve this payment?"))return;}const {error}=await db.from("orders").update({payment_status:select.value}).eq("id",id);if(error){showMsg("dashmsg","Could not update payment status: "+error.message,true);return;}showMsg("dashmsg",select.value==="verified"?"Payment approved. The transfer was verified manually.":"Payment status updated.");await loadOrders()}
 
-async function saveStatus(id){let select=document.querySelector('[data-status="'+CSS.escape(id)+'"]');if(!select)return;let {error}=await db.from("orders").update({status:select.value}).eq("id",id);if(error){showMsg("dashmsg","Could not update status: "+error.message,true);return}showMsg("dashmsg","Order status updated.");await loadOrders()}
+async function saveStatus(id){
+ let select=document.querySelector('[data-status="'+CSS.escape(id)+'"]');
+ if(!select)return;
+ const order=allOrders.find(o=>String(o.id)===String(id));
+ if(!order)return;
+ const nextStatus=select.value;
+ if(order.status==="cancelled"&&nextStatus!=="cancelled"){
+  showMsg("dashmsg","A cancelled order cannot be reopened. Create a new order if the customer still wants the items.",true);
+  await loadOrders();
+  return;
+ }
+ if(nextStatus==="cancelled"&&order.status!=="cancelled"){
+  const confirmed=confirm("Cancel this order? Its ordered stock quantities, including colour variants, will be restored automatically. This cancellation cannot be reversed.");
+  if(!confirmed){select.value=order.status||"new";return;}
+ }
+ const button=document.querySelector('[data-save="'+CSS.escape(id)+'"]');
+ if(button){button.disabled=true;button.textContent="Saving…";}
+ const {error}=await db.from("orders").update({status:nextStatus}).eq("id",id);
+ if(error){
+  showMsg("dashmsg","Could not update status: "+error.message,true);
+  if(button){button.disabled=false;button.textContent="Save status";}
+  return;
+ }
+ showMsg("dashmsg",nextStatus==="cancelled"?"Order cancelled. Its stock has been restored.":"Order status updated.");
+ await loadOrders();
+}
 
 
 // Dedicated homepage hero slideshow manager (separate from product images).
