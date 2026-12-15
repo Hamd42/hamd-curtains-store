@@ -5,7 +5,8 @@ ALTER TABLE public.orders
   ADD COLUMN IF NOT EXISTS trash_at timestamptz;
 
 ALTER TABLE public.products
-  ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
+  ADD COLUMN IF NOT EXISTS deleted_at timestamptz,
+  ADD COLUMN IF NOT EXISTS deleted_was_active boolean;
 
 -- pg_cron is available on Supabase projects that have the Cron extension enabled.
 CREATE EXTENSION IF NOT EXISTS pg_cron;
