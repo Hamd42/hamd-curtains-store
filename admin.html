@@ -315,6 +315,27 @@ async function saveStatus(id){
 }
 
 
+
+async function loadTrash(){
+ const orderBox=$("trashOrderList"),productBox=$("trashProductList");
+ orderBox.innerHTML='<div class="empty">Loading…</div>';productBox.innerHTML='<div class="empty">Loading…</div>';
+ const [orders,products]=await Promise.all([db.from("orders").select("*").not("trash_at","is",null).order("trash_at",{ascending:false}),db.from("products").select("*").not("deleted_at","is",null).order("deleted_at",{ascending:false})]);
+ if(orders.error)orderBox.innerHTML='<div class="inventory-empty">Run trash-retention-setup.sql. '+esc(orders.error.message)+'</div>';
+ else{const rows=orders.data||[];orderBox.innerHTML=rows.length?rows.map(o=>'<article class="order"><h3>Order #'+esc(String(o.id).slice(0,8))+'</h3><p class="muted">'+esc(o.customer_name||"Customer")+' · '+new Date(o.trash_at).toLocaleDateString("en-PK")+'</p><div class="productactions"><button class="btn secondary small" data-restore-order="'+esc(o.id)+'">Restore</button><button class="btn small" data-purge-order="'+esc(o.id)+'">Delete permanently</button></div></article>').join(""):'<div class="empty">No orders in Trash.</div>';}
+ if(products.error)productBox.innerHTML='<div class="inventory-empty">Run trash-retention-setup.sql. '+esc(products.error.message)+'</div>';
+ else{const rows=products.data||[];productBox.innerHTML=rows.length?rows.map(p=>'<article class="productrow"><img src="'+esc(p.image_url||"")+'" alt=""><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.category||"")+' · '+money(p.price)+'</p></div><div class="productactions"><button class="btn secondary small" data-restore-product="'+esc(p.id)+'">Restore</button><button class="btn small" data-purge-product="'+esc(p.id)+'">Delete permanently</button></div></article>').join(""):'<div class="empty">No products in Trash.</div>';}
+ document.querySelectorAll("[data-restore-order]").forEach(b=>b.onclick=()=>restoreTrashOrder(b.dataset.restoreOrder));
+ document.querySelectorAll("[data-purge-order]").forEach(b=>b.onclick=()=>purgeTrashOrder(b.dataset.purgeOrder));
+ document.querySelectorAll("[data-restore-product]").forEach(b=>b.onclick=()=>restoreTrashProduct(b.dataset.restoreProduct));
+ document.querySelectorAll("[data-purge-product]").forEach(b=>b.onclick=()=>purgeTrashProduct(b.dataset.purgeProduct));
+}
+document.querySelectorAll("[data-trash-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-trash-tab]").forEach(x=>x.classList.toggle("active",x===b));$("trashOrders").classList.toggle("hidden",b.dataset.trashTab!=="orders");$("trashProducts").classList.toggle("hidden",b.dataset.trashTab!=="products");});
+$("refreshTrash").onclick=loadTrash;
+async function restoreTrashOrder(id){if(!confirm("Restore this cancelled order? Stock will not change."))return;const {error}=await db.from("orders").update({trash_at:null}).eq("id",id);if(error){showMsg("trashMsg",error.message,true);return;}await loadTrash();await loadOrders();}
+async function purgeTrashOrder(id){if(!confirm("Permanently delete this order? This cannot be undone."))return;const {error}=await db.from("orders").delete().eq("id",id);if(error){showMsg("trashMsg",error.message,true);return;}await loadTrash();await loadOrders();}
+async function restoreTrashProduct(id){if(!confirm("Restore this product with its saved images, variants and stock?"))return;const {error}=await db.from("products").update({deleted_at:null,is_active:true}).eq("id",id);if(error){showMsg("trashMsg",error.message,true);return;}await loadTrash();await loadProducts();}
+async function purgeTrashProduct(id){if(!confirm("Permanently delete this product? Historical order item details remain in orders."))return;const {error}=await db.from("products").delete().eq("id",id);if(error){showMsg("trashMsg",error.message,true);return;}await loadTrash();await loadProducts();}
+
 // Dedicated homepage hero slideshow manager (separate from product images).
 let heroImages=[];
 async function loadHeroImages(){
