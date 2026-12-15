@@ -48,6 +48,7 @@ declare
   v_product public.products%rowtype;
   v_items jsonb := '[]'::jsonb;
   v_total numeric(12,2) := 0;
+  v_delivery_fee numeric(12,2) := 0;
   v_order_id uuid;
   v_qty integer;
   v_variant jsonb;
@@ -151,15 +152,20 @@ begin
     ));
   end loop;
 
+  select coalesce(delivery_fee,0) into v_delivery_fee
+  from public.store_settings where setting_key='delivery';
+  v_delivery_fee := coalesce(v_delivery_fee,0);
+  v_total := v_total + v_delivery_fee;
+
   insert into public.orders
-    (customer_name,phone,address,city,payment_method,notes,items,subtotal,total,status,payment_reference,payment_status)
+    (customer_name,phone,address,city,payment_method,notes,items,subtotal,delivery_fee,total,status,payment_reference,payment_status)
   values
     (trim(p_customer_name),trim(p_phone),trim(p_address),trim(p_city),
-     p_payment_method,nullif(trim(coalesce(p_notes,'')),''),v_items,v_total,v_total,'new',v_payment_reference,
+     p_payment_method,nullif(trim(coalesce(p_notes,'')),''),v_items,v_total-v_delivery_fee,v_delivery_fee,v_total,'new',v_payment_reference,
      case when p_payment_method = 'JazzCash' then 'pending' else 'not_required' end)
   returning id into v_order_id;
 
-  return jsonb_build_object('id',v_order_id,'items',v_items,'total',v_total);
+  return jsonb_build_object('id',v_order_id,'items',v_items,'subtotal',v_total-v_delivery_fee,'delivery_fee',v_delivery_fee,'total',v_total);
 end;
 $$;
 
