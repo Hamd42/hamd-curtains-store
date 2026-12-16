@@ -126,9 +126,9 @@ footer{padding:32px 20px;background:linear-gradient(110deg,#080807,#17150f)}
  </div>
 </div>
 <footer><b>HAMD CURTAINS SAHIWAL</b><br>Elegance for every home · Bery Wala Chowk, Sahiwal<br>Call / WhatsApp: 03029521844</footer>
-<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'"></script>
+<script src="shop-config.js"></script><script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'"></script>
 <script>
-const SUPABASE_URL="https://jyuzidyvjrdrymcqdxre.supabase.co",SUPABASE_ANON_KEY="sb_publishable_TOXmAdnvVpYRZA1FG0rw3g_XpNaMLBy";
+const SUPABASE_URL=window.SHOP_CONFIG?.integrations?.supabaseUrl||"",SUPABASE_ANON_KEY=window.SHOP_CONFIG?.integrations?.supabaseAnonKey||"";
 const $=id=>document.getElementById(id),cash=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 let product=null,quantity=1,images=[],galleryImages=[],variants=[],selectedVariant=null,currentImage=0,activeVariantIndex=0,wishlistSaved=false;
