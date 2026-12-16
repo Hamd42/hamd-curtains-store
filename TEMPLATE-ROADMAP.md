@@ -47,3 +47,12 @@ Create a repeatable, one-time website + admin installation based on the proven H
 
 ## Current limitations
 This branch is a starting snapshot, not a finished generic template. The existing HTML pages still contain Hamd Curtains-specific values and Supabase connection settings. Do not use this branch to launch a client site until Phase 1 and a clean-install test are complete.
+
+
+## Configuration progress (2026-12-16)
+- Added `shop-config.js` on this working branch and loaded it before the Supabase client on the six data-connected pages.
+- The storefront, product, account, orders, saved and admin pages now read their Supabase URL/key from `SHOP_CONFIG.integrations`.
+- Admin owner-email checks now read `SHOP_CONFIG.admin.ownerEmail`.
+- This is an initial configuration refactor only. Visible page copy, branding, currency labels, structured data, WhatsApp links and the info page still contain Hamd-specific values and need conversion.
+- The current `shop-config.js` contains Hamd Curtains' existing public connection settings so this working copy can still connect to its original test data. **Do not give this branch to a client as-is. Replace the configuration with that client's own Supabase project before deployment.**
+- No SQL, production data or production branch was changed in this step.
