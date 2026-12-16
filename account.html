@@ -20,8 +20,8 @@
 <section class="settings-card"><div class="card-heading"><div class="card-icon">⌑</div><div><h2>Password & security</h2><p>Choose a strong password to protect your account.</p></div></div><form id="passwordForm"><div class="security-fields"><div class="field"><label>New password</label><input name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></div><div class="field"><label>Confirm new password</label><input name="confirm" type="password" minlength="8" autocomplete="new-password" required placeholder="Enter it again"></div></div><div class="form-actions"><button class="primary">Update password</button><p class="message" id="passwordMsg" aria-live="polite"></p></div></form><div class="security-note">For your security, never share your password or sign-in verification links with anyone.</div></section>
 </div></div></section>
 </main><footer class="footer"><b>HAMD CURTAINS SAHIWAL</b> · Profile & account security</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const db=supabase.createClient("https://jyuzidyvjrdrymcqdxre.supabase.co","sb_publishable_TOXmAdnvVpYRZA1FG0rw3g_XpNaMLBy"),$=id=>document.getElementById(id);
+<script src="shop-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SHOP_CONFIG=window.SHOP_CONFIG||{},db=supabase.createClient(SHOP_CONFIG.integrations?.supabaseUrl||"",SHOP_CONFIG.integrations?.supabaseAnonKey||""),$=id=>document.getElementById(id);
 let currentUser=null;
 document.getElementById("profileBack").addEventListener("click",()=>{if(window.history.length>1)window.history.back();else window.location.href="index.html";});
 function setAuthMode(mode){const signin=mode==="signin";$("signinForm").classList.toggle("hidden",!signin);$("signupForm").classList.toggle("hidden",signin);$("showSignin").classList.toggle("active",signin);$("showSignup").classList.toggle("active",!signin);}
