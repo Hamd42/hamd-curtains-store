@@ -23,7 +23,9 @@ returns table (
   courier_tracking_number text,
   courier_tracking_url text,
   dispatched_at date,
-  estimated_delivery_date date
+  estimated_delivery_date date,
+  delivery_notes text,
+  payment_status text
 )
 language sql
 stable
@@ -40,7 +42,9 @@ as $$
     o.courier_tracking_number,
     o.courier_tracking_url,
     o.dispatched_at,
-    o.estimated_delivery_date
+    o.estimated_delivery_date,
+    o.delivery_notes,
+    o.payment_status
   from public.orders o
   where o.id = p_order_id
     and regexp_replace(coalesce(o.phone, ''), '[^0-9]', '', 'g')
