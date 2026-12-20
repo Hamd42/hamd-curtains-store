@@ -299,16 +299,29 @@ function renderOrders(){
 function showReceiptModal(src){let modal=document.getElementById("paymentReceiptModal");if(!modal){modal=document.createElement("div");modal.id="paymentReceiptModal";modal.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:24px;";modal.innerHTML='<button type="button" aria-label="Close receipt" style="position:absolute;top:18px;right:20px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#222;font-size:28px;line-height:1;cursor:pointer">×</button><img alt="Enlarged customer payment receipt" style="max-width:min(94vw,1000px);max-height:88vh;object-fit:contain;background:#fff;border-radius:8px;box-shadow:0 12px 45px rgba(0,0,0,.35)">';modal.querySelector("button").onclick=()=>modal.remove();modal.addEventListener("click",e=>{if(e.target===modal)modal.remove();});document.body.appendChild(modal);const escHandler=e=>{if(e.key==="Escape"){modal.remove();document.removeEventListener("keydown",escHandler);}};document.addEventListener("keydown",escHandler);}modal.querySelector("img").src=src;}
 
 async function saveDeliveryDetails(id){
- const get=(attr)=>document.querySelector('['+attr+'="'+CSS.escape(id)+'"]')?.value?.trim()||"";
+ const button=document.querySelector('[data-save-delivery="'+CSS.escape(id)+'"]');
+ const scope=button?.closest(".order-content")||document;
+ const get=(attr)=>scope.querySelector('['+attr+'="'+CSS.escape(id)+'"]')?.value?.trim()||"";
  const courier=get("data-courier"),number=get("data-courier-number"),url=get("data-courier-url"),dispatched=get("data-dispatched-date"),estimated=get("data-estimated-date"),notes=get("data-delivery-note");
  if(url&&!/^https:\/\//i.test(url)){showMsg("dashmsg","Please enter a secure tracking link beginning with https://",true);return;}
  if(estimated&&dispatched&&estimated<dispatched){showMsg("dashmsg","Estimated delivery date cannot be earlier than the dispatch date.",true);return;}
  if((number||url||dispatched||estimated)&&!courier){showMsg("dashmsg","Choose the courier company before saving its tracking details.",true);return;}
- const button=document.querySelector('[data-save-delivery="'+CSS.escape(id)+'"]');if(button){button.disabled=true;button.textContent="Saving…";}
+ if(!button){showMsg("dashmsg","Could not find the Save delivery details button. Refresh the admin page and try again.",true);return;}
+ button.disabled=true;button.textContent="Saving…";
  const update={courier_name:courier||null,courier_tracking_number:number||null,courier_tracking_url:url||null,dispatched_at:dispatched||null,estimated_delivery_date:estimated||null,delivery_notes:notes||null};
- const {error}=await db.from("orders").update(update).eq("id",id);
- if(error){showMsg("dashmsg","Could not save delivery details. Run delivery-management-setup.sql in Supabase first. "+error.message,true);if(button){button.disabled=false;button.textContent="Save delivery details";}return;}
- showMsg("dashmsg","Delivery details saved.");await loadOrders();
+ try{
+  const {data,error}=await db.from("orders").update(update).eq("id",id).select("id,courier_name,courier_tracking_number,courier_tracking_url,dispatched_at,estimated_delivery_date,delivery_notes").maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error("No order was updated. Please check admin access and try again.");
+  Object.assign(allOrders.find(x=>String(x.id)===String(id))||{},data);
+  showMsg("dashmsg","Delivery details saved successfully.");
+  await loadOrders();
+ }catch(error){
+  console.error("Save delivery details failed:",error);
+  showMsg("dashmsg","Delivery details were not saved: "+(error?.message||"Please check your connection and try again."),true);
+ }finally{
+  if(button.isConnected){button.disabled=false;button.textContent="Save delivery details";}
+ }
 }
 async function savePaymentStatus(id){let select=document.querySelector('[data-payment-status="'+CSS.escape(id)+'"]');if(!select)return;const order=allOrders.find(o=>String(o.id)===String(id));if(select.value==="verified"){if(!order?.payment_reference){showMsg("dashmsg","This order has no transaction reference. Do not mark it as paid.",true);return;}if(!confirm("Only approve after checking your JazzCash account history and confirming the exact amount and transaction reference were received. Approve this payment?"))return;}const {error}=await db.from("orders").update({payment_status:select.value}).eq("id",id);if(error){showMsg("dashmsg","Could not update payment status: "+error.message,true);return;}showMsg("dashmsg",select.value==="verified"?"Payment approved. The transfer was verified manually.":"Payment status updated.");await loadOrders()}
 
