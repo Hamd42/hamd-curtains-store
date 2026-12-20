@@ -1,6 +1,15 @@
 -- Hamd Curtains: expose safe courier tracking details to customers.
--- Run once in Supabase SQL Editor after delivery-management-setup.sql.
--- Existing orders and their data are preserved. Lookup still requires both order ID and phone.
+-- Run once in Supabase SQL Editor after deploying the website.
+-- Adds missing delivery columns if needed; existing orders and their data are preserved.
+alter table public.orders
+  add column if not exists courier_name text,
+  add column if not exists courier_tracking_number text,
+  add column if not exists courier_tracking_url text,
+  add column if not exists dispatched_at date,
+  add column if not exists estimated_delivery_date date,
+  add column if not exists delivery_notes text;
+
+-- The return shape changes, so replace the existing function.
 drop function if exists public.track_order(uuid, text);
 
 create function public.track_order(p_order_id uuid, p_phone text)
