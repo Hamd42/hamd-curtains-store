@@ -345,6 +345,17 @@ async function saveStatus(id){
  const order=allOrders.find(o=>String(o.id)===String(id));
  if(!order)return;
  const nextStatus=select.value;
+ if(nextStatus==="dispatched"){
+  const missing=[];
+  if(!String(order.courier_name||"").trim())missing.push("courier company");
+  if(!String(order.courier_tracking_number||"").trim())missing.push("tracking / consignment number");
+  if(!String(order.dispatched_at||"").trim())missing.push("dispatch date");
+  if(missing.length){
+   showMsg("dashmsg","Cannot dispatch this order yet. Please enter and save the following delivery details first: "+missing.join(", ")+".",true);
+   await loadOrders();
+   return;
+  }
+ }
  if(order.status==="cancelled"&&nextStatus!=="cancelled"){
   showMsg("dashmsg","A cancelled order cannot be reopened. Create a new order if the customer still wants the items.",true);
   await loadOrders();
