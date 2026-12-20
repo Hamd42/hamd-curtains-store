@@ -25,6 +25,7 @@ returns table (
   dispatched_at date,
   estimated_delivery_date date,
   delivery_notes text,
+  payment_method text,
   payment_status text
 )
 language sql
@@ -44,6 +45,7 @@ as $$
     o.dispatched_at,
     o.estimated_delivery_date,
     o.delivery_notes,
+    o.payment_method,
     o.payment_status
   from public.orders o
   where o.id = p_order_id
