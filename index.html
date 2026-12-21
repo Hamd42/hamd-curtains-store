@@ -227,11 +227,15 @@ footer{padding:0 22px;background:linear-gradient(115deg,#090908 0%,#19160f 55%,#
 .hero-image-label b{font:600 17px "Playfair Display",Georgia,serif}
 .hero-image-index{position:absolute;right:0;top:15px;color:#786b56;font-size:10px;font-weight:800;letter-spacing:.12em}
 .hero-image-index span{color:#b9a98f;margin:0 5px}
-.home-assurance{max-width:1180px;margin:0 auto;padding:23px 25px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-bottom:1px solid #e6ded1}
-.home-assurance>div{display:flex;align-items:center;justify-content:center;gap:13px;padding:6px 12px}
-.assurance-mark{width:34px;height:34px;border:1px solid #d7c6a5;border-radius:50%;display:grid;place-items:center;color:#98743c;font-size:17px;flex:0 0 34px}
-.home-assurance b{display:block;color:#312b20;font:600 13px "DM Sans",sans-serif}
-.home-assurance small{display:block;color:#8a8173;font-size:10px;margin-top:4px}
+.home-assurance{max-width:1180px;margin:0 auto;padding:23px 25px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-bottom:1px solid #e6ded1;background:#fbf9f5}
+.home-assurance>div{display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:8px 10px;min-width:0}
+.assurance-mark{width:36px;height:36px;border:1px solid #d7c6a5;border-radius:50%;display:grid;place-items:center;color:#98743c;font-size:17px;flex:0 0 36px}
+.home-assurance b{display:block;color:#312b20;font:700 12px "DM Sans",sans-serif}
+.home-assurance small{display:block;color:#766e60;font-size:10px;line-height:1.5;margin-top:4px}
+.home-assurance a{color:#80602d;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+.home-assurance a:hover{color:#171612}
+@media(max-width:850px){.home-assurance{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:17px 15px}.home-assurance>div{justify-content:flex-start}}
+@media(max-width:420px){.home-assurance{grid-template-columns:1fr;gap:2px}.home-assurance>div{padding:8px 5px}.home-assurance small{font-size:10px}}
 @media(max-width:850px){.hero-editorial .hero-in{min-height:0;gap:30px;padding:54px 22px 62px}.hero-editorial h1{font-size:clamp(48px,7vw,66px)}.hero-image-frame{height:370px}.hero-note{margin-top:36px}}
 @media(max-width:650px){.hero-editorial .hero-in{grid-template-columns:1fr;padding:43px 19px 43px;gap:28px}.hero-copy{padding:0}.hero-editorial h1{font-size:clamp(49px,12vw,66px);margin:20px 0 16px}.hero-editorial .hero-copy>p{font-size:13px;line-height:1.8;margin-bottom:22px}.hero-actions{gap:15px}.hero-editorial .hero-primary{padding:14px 16px;min-height:48px}.hero-note{margin-top:27px}.hero-visual{padding:0 13px 19px 0}.hero-image-frame{height:clamp(245px,72vw,350px);max-width:none;box-shadow:12px 12px 0 #d9cbb5}.hero-image-label{left:-5px;padding:13px 16px;min-width:175px}.hero-image-label b{font-size:15px}.hero-image-index{right:0;top:8px}.home-assurance{padding:14px 12px;gap:4px}.home-assurance>div{justify-content:flex-start;gap:7px;padding:5px 3px}.assurance-mark{width:27px;height:27px;flex-basis:27px;font-size:13px}.home-assurance b{font-size:10px}.home-assurance small{font-size:8px;line-height:1.35}}
 @media(max-width:370px){.home-assurance{grid-template-columns:1fr;gap:7px}.home-assurance>div{justify-content:flex-start;padding-left:16px}.hero-actions{align-items:flex-start;flex-direction:column;gap:10px}}
@@ -556,11 +560,12 @@ main.wrap{padding:45px 15px 52px}.collection-heading{display:block;margin-bottom
  </div>
  <div class="hero-bottomline"><span>READY-MADE CURTAINS</span><span>✳</span><span>HOME FURNISHING ESSENTIALS</span><span>✳</span><span>SELECTED FOR YOUR SPACE</span></div>
 </section>
-<div class="home-assurance" aria-label="Hamd Curtains shopping highlights">
- <div><span class="assurance-mark">✳</span><span><b>Beautifully selected</b><small>Styles for every kind of home</small></span></div>
- <div><span class="assurance-mark">⌂</span><span><b>Your home-furnishing store</b><small>Based locally</small></span></div>
- <div><span class="assurance-mark">↗</span><span><b>Shop with confidence</b><small>Order online, track your order</small></span></div>
-</div>
+<section class="home-assurance" aria-label="Shop with confidence at Hamd Curtains">
+ <div><span class="assurance-mark" aria-hidden="true">⌂</span><span><b>A real shop you can visit</b><small>Bery Wala Chowk, Sahiwal · <a href="https://maps.app.goo.gl/i2653gpgCoNSuPfk7" target="_blank" rel="noopener noreferrer">Get directions</a></small></span></div>
+ <div><span class="assurance-mark" aria-hidden="true">☏</span><span><b>Speak to us before ordering</b><small><a href="https://wa.me/923029521844?text=Hello%20Hamd%20Curtains%2C%20I%20have%20a%20question%20before%20ordering." target="_blank" rel="noopener noreferrer">Chat with the shop on WhatsApp</a></small></span></div>
+ <div><span class="assurance-mark" aria-hidden="true">✓</span><span><b>Clear checkout total</b><small>Review product and delivery charges before placing an order</small></span></div>
+ <div><span class="assurance-mark" aria-hidden="true">↗</span><span><b>Order updates & tracking</b><small><a href="orders.html">Check your order status anytime</a></small></span></div>
+</section>
 <section class="app-promo" aria-label="Get the Hamd Curtains mobile app"><div class="app-promo-inner"><div class="app-promo-icon" aria-hidden="true">H</div><div class="app-promo-copy"><span class="app-promo-kicker">SHOP YOUR WAY</span><h2>Take Hamd Curtains with you.</h2><p>Install our mobile app for a convenient, full-screen shopping experience.</p><div class="app-promo-actions"><button type="button" class="app-install-btn" id="installHamdApp" hidden>Install app</button><a class="app-apk-btn" href="https://github.com/Hamd42/hamd-curtains-store/releases/latest/download/app-debug.apk">Download Android APK</a></div><small id="appInstallHint">Android app available. iPhone users can add this website to their Home Screen from Safari.</small></div></div></section>
 <style>.app-promo{background:#171713;color:#f7f4ee;padding:30px 20px}.app-promo-inner{max-width:1060px;margin:auto;display:flex;align-items:center;gap:22px}.app-promo-icon{width:76px;height:76px;flex:none;border:1px solid #d8b66f;border-radius:22px;display:grid;place-items:center;color:#e6c77d;font:48px Georgia}.app-promo-copy{flex:1}.app-promo-kicker{color:#d8b66f;font-size:10px;letter-spacing:.18em;font-weight:800}.app-promo h2{font:700 25px Georgia;margin:7px 0}.app-promo p{color:#d2cabb;font-size:13px;margin:0 0 14px}.app-promo-actions{display:flex;gap:10px;flex-wrap:wrap}.app-install-btn,.app-apk-btn{border:1px solid #d8b66f;border-radius:5px;padding:11px 15px;font-weight:800;text-decoration:none;cursor:pointer}.app-install-btn{background:#d8b66f;color:#171713}.app-apk-btn{background:transparent;color:#f7f4ee}.app-promo small{display:block;color:#b9b2a4;margin-top:10px;font-size:10px}@media(max-width:600px){.app-promo-inner{align-items:flex-start;gap:14px}.app-promo-icon{width:54px;height:54px;border-radius:16px;font-size:34px}.app-promo h2{font-size:21px}.app-promo-actions>*{width:100%;text-align:center}}</style>
 <main id="shop" class="wrap"><div class="heading collection-heading"><div><div class="eyebrow" style="color:#98743c">THE HAMD COLLECTION</div><h2>Find the feeling of home.</h2></div><p>Explore considered designs, rich textures and everyday essentials selected to make your space feel complete.</p></div>
