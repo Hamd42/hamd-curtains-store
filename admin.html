@@ -257,7 +257,7 @@ function downloadParcelSlip(orderId){
  const o=allOrders.find(x=>String(x.id)===String(orderId));
  if(!o){showMsg("dashmsg","Order details are not available. Please refresh the order list.",true);return;}
  const items=Array.isArray(o.items)?o.items:[];
- const address=String(o.address||"").replace(/\\n/g,"<br>");
+ const address=String(o.address||"").replace(/\n/g,"<br>");
  const payment=String(o.payment_method||"");
  const isCOD=payment.toLowerCase().includes("cash on delivery");
  const barcodeValue=String(o.id||"");
