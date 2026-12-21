@@ -415,7 +415,14 @@ async function saveStatus(id){
    return;
   }
  }
- if(order.status==="delivered"&&nextStatus!=="delivered"){\n  showMsg("dashmsg","This order is already delivered and completed. Its status cannot be moved backwards.",true);select.value="delivered";return;\n }\n if(nextStatus==="delivered"&&order.status!=="delivered"){\n  if(order.status!=="dispatched"){showMsg("dashmsg","Mark the order as Dispatched first. Only mark it Delivered after checking the courier delivery record or proof of delivery.",true);select.value=order.status||"new";return;}\n  if(!confirm("Confirm that the courier tracking or proof of delivery shows this parcel was delivered to the customer. Mark this order as Delivered and completed?")){select.value=order.status||"new";return;}\n }\n if(order.status==="cancelled"&&nextStatus!=="cancelled"){
+ if(order.status==="delivered"&&nextStatus!=="delivered"){
+  showMsg("dashmsg","This order is already delivered and completed. Its status cannot be moved backwards.",true);select.value="delivered";return;
+ }
+ if(nextStatus==="delivered"&&order.status!=="delivered"){
+  if(order.status!=="dispatched"){showMsg("dashmsg","Mark the order as Dispatched first. Only mark it Delivered after checking the courier delivery record or proof of delivery.",true);select.value=order.status||"new";return;}
+  if(!confirm("Confirm that the courier tracking or proof of delivery shows this parcel was delivered to the customer. Mark this order as Delivered and completed?")){select.value=order.status||"new";return;}
+ }
+ if(order.status==="cancelled"&&nextStatus!=="cancelled"){
   showMsg("dashmsg","A cancelled order cannot be reopened. Create a new order if the customer still wants the items.",true);
   select.value="cancelled";
   return;
