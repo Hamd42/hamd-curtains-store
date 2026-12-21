@@ -351,8 +351,24 @@ async function saveStatus(id){
   if(!String(order.courier_tracking_number||"").trim())missing.push("tracking / consignment number");
   if(!String(order.dispatched_at||"").trim())missing.push("dispatch date");
   if(missing.length){
-   showMsg("dashmsg","Cannot dispatch this order yet. Please enter and save the following delivery details first: "+missing.join(", ")+".",true);
-   await loadOrders();
+   const message="Please enter and save the dispatch details before converting this order to Dispatched. Missing: "+missing.join(", ")+".";
+   select.value=order.status||"new";
+   const card=select.closest("details.order");
+   if(card){
+    let notice=card.querySelector("[data-dispatch-validation]");
+    if(!notice){
+     notice=document.createElement("div");
+     notice.setAttribute("data-dispatch-validation","");
+     notice.setAttribute("role","alert");
+     notice.style.cssText="margin:12px 0;padding:12px 14px;border:1px solid #d97706;border-radius:8px;background:#fff8e8;color:#8a4b08;font-weight:600;font-size:13px";
+     const statusRow=select.closest(".row");
+     if(statusRow)statusRow.parentNode.insertBefore(notice,statusRow);
+     else card.querySelector(".order-content")?.appendChild(notice);
+    }
+    notice.textContent=message;
+    card.open=true;
+   }
+   showMsg("dashmsg",message,true);
    return;
   }
  }
