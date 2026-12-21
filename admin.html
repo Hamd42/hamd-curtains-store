@@ -340,41 +340,50 @@ async function saveDeliveryDetails(id){
 async function savePaymentStatus(id){let select=document.querySelector('[data-payment-status="'+CSS.escape(id)+'"]');if(!select)return;const order=allOrders.find(o=>String(o.id)===String(id));if(select.value==="verified"){if(!order?.payment_reference){showMsg("dashmsg","This order has no transaction reference. Do not mark it as paid.",true);return;}if(!confirm("Only approve after checking your JazzCash account history and confirming the exact amount and transaction reference were received. Approve this payment?"))return;}const {error}=await db.from("orders").update({payment_status:select.value}).eq("id",id);if(error){showMsg("dashmsg","Could not update payment status: "+error.message,true);return;}showMsg("dashmsg",select.value==="verified"?"Payment approved. The transfer was verified manually.":"Payment status updated.");await loadOrders()}
 
 async function saveStatus(id){
- let select=document.querySelector('[data-status="'+CSS.escape(id)+'"]');
+ const select=document.querySelector('[data-status="'+CSS.escape(id)+'"]');
  if(!select)return;
  const order=allOrders.find(o=>String(o.id)===String(id));
  if(!order)return;
  const nextStatus=select.value;
+ const card=select.closest("details.order");
+ const deliveryPanel=card?.querySelector(".delivery-admin");
  if(nextStatus==="dispatched"){
+  // Dispatch is allowed only after the delivery details have been saved to the order.
   const missing=[];
   if(!String(order.courier_name||"").trim())missing.push("courier company");
   if(!String(order.courier_tracking_number||"").trim())missing.push("tracking / consignment number");
   if(!String(order.dispatched_at||"").trim())missing.push("dispatch date");
   if(missing.length){
-   const message="Please enter and save the dispatch details before converting this order to Dispatched. Missing: "+missing.join(", ")+".";
    select.value=order.status||"new";
-   const card=select.closest("details.order");
-   if(card){
-    let notice=card.querySelector("[data-dispatch-validation]");
+   if(card)card.open=true;
+   if(deliveryPanel){
+    let notice=deliveryPanel.querySelector("[data-dispatch-validation]");
     if(!notice){
      notice=document.createElement("div");
      notice.setAttribute("data-dispatch-validation","");
      notice.setAttribute("role","alert");
-     notice.style.cssText="margin:12px 0;padding:12px 14px;border:1px solid #d97706;border-radius:8px;background:#fff8e8;color:#8a4b08;font-weight:600;font-size:13px";
-     const statusRow=select.closest(".row");
-     if(statusRow)statusRow.parentNode.insertBefore(notice,statusRow);
-     else card.querySelector(".order-content")?.appendChild(notice);
+     notice.style.cssText="margin:0 0 13px;padding:13px 15px;border:1px solid #d5a33d;border-radius:8px;background:#fff5dc;color:#704b08;font-size:13px;line-height:1.55";
+     const head=deliveryPanel.querySelector(".delivery-admin-head");
+     if(head)head.insertAdjacentElement("afterend",notice);
+     else deliveryPanel.prepend(notice);
     }
-    notice.textContent=message;
-    card.open=true;
+    notice.innerHTML="<strong>Delivery &amp; courier details required</strong><br>Please complete and save the following before changing the order to Dispatched: "+missing.join(", ")+".";
+    deliveryPanel.style.border="2px solid #d5a33d";
+    deliveryPanel.style.background="#fffaf0";
+    // If details were previously saved, unlock the fields so they can be completed.
+    const editButton=deliveryPanel.querySelector('[data-edit-delivery="'+CSS.escape(id)+'"]');
+    if(editButton)setDeliveryEditMode(id,true);
+    deliveryPanel.scrollIntoView({behavior:"smooth",block:"center"});
+    const firstMissing=missing[0]==="courier company"?"[data-courier]":missing[0]==="tracking / consignment number"?"[data-courier-number]":"[data-dispatched-date]";
+    const target=deliveryPanel.querySelector(firstMissing);
+    if(target){target.focus({preventScroll:true});}
    }
-   showMsg("dashmsg",message,true);
    return;
   }
  }
  if(order.status==="cancelled"&&nextStatus!=="cancelled"){
   showMsg("dashmsg","A cancelled order cannot be reopened. Create a new order if the customer still wants the items.",true);
-  await loadOrders();
+  select.value="cancelled";
   return;
  }
  if(nextStatus==="cancelled"&&order.status!=="cancelled"){
@@ -383,16 +392,21 @@ async function saveStatus(id){
  }
  const button=document.querySelector('[data-save="'+CSS.escape(id)+'"]');
  if(button){button.disabled=true;button.textContent="Saving…";}
- const {error}=await db.from("orders").update({status:nextStatus}).eq("id",id);
- if(error){
-  showMsg("dashmsg","Could not update status: "+error.message,true);
-  if(button){button.disabled=false;button.textContent="Save status";}
-  return;
+ try{
+  const {data,error}=await db.from("orders").update({status:nextStatus}).eq("id",id).select("id,status").maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error("No order status was updated. Please refresh and try again.");
+  Object.assign(order,data);
+  showMsg("dashmsg",nextStatus==="cancelled"?"Order cancelled. Stock restoration is handled by the database trigger.":"Order status updated.");
+  await loadOrders();
+ }catch(error){
+  console.error("Save order status failed:",error);
+  showMsg("dashmsg","Could not update status: "+(error?.message||"Please try again."),true);
+  select.value=order.status||"new";
+ }finally{
+  if(button?.isConnected){button.disabled=false;button.textContent="Save status";}
  }
- showMsg("dashmsg",nextStatus==="cancelled"?"Order cancelled. Stock restoration is handled by the database trigger.":"Order status updated.");
- await loadOrders();
 }
-
 
 
 async function moveOrderToTrash(id){const order=allOrders.find(o=>String(o.id)===String(id));if(!order||order.status!=="cancelled")return;if(!confirm("Move this cancelled order to Trash? Stock will not change."))return;const {error}=await db.from("orders").update({trash_at:new Date().toISOString()}).eq("id",id);if(error){showMsg("dashmsg","Could not move order to Trash: "+error.message,true);return;}showMsg("dashmsg","Cancelled order moved to Trash. Stock was not changed.");await loadOrders();}
