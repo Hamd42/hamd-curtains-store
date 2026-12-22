@@ -594,11 +594,19 @@ main.wrap{padding:45px 15px 52px}.collection-heading{display:block;margin-bottom
 </style>
 
 <style>
-.hero-app-install{border:0;background:transparent;color:#f1dfbd;font:inherit;cursor:pointer;padding:0;text-decoration:none}
-.hero-app-install span{display:inline-block;margin-left:6px;transition:transform .2s}
+.hero-editorial .hero-actions .hero-app-install{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:48px;padding:13px 17px;background:#f3ead9!important;
+ color:#29251e!important;border:1px solid #b99b6b!important;border-radius:2px;
+ font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.055em;
+ text-transform:uppercase;cursor:pointer;white-space:nowrap;
+ box-shadow:4px 4px 0 #b99b6b55;transition:background .2s,transform .2s,box-shadow .2s;
+}
+.hero-editorial .hero-actions .hero-app-install:hover{background:#e5d4b6!important;transform:translateY(-2px);box-shadow:4px 6px 0 #b99b6b55}
+.hero-app-install span{display:inline-block;margin-left:2px;color:#8e6b37!important;font-size:16px;transition:transform .2s}
 .hero-app-install:hover span{transform:translate(3px,-3px)}
-.hero-install-hint{display:block;flex-basis:100%;color:#d8c9ac;font-size:10px;line-height:1.5;margin-top:-10px;max-width:390px}
-@media(max-width:650px){.hero-install-hint{margin-top:0}}
+.hero-install-hint{display:block;flex-basis:100%;color:#71695c;font-size:10px;line-height:1.5;margin-top:-10px;max-width:390px}
+@media(max-width:650px){.hero-editorial .hero-actions .hero-app-install{min-height:46px;padding:12px 15px;font-size:10px}.hero-install-hint{margin-top:0}}
 </style>
 <main id="shop" class="wrap"><div class="heading collection-heading"><div><div class="eyebrow" style="color:#98743c">THE HAMD COLLECTION</div><h2>Find the feeling of home.</h2></div><p>Explore considered designs, rich textures and everyday essentials selected to make your space feel complete.</p></div>
 <nav class="category-quick-nav" id="productTypeChips" aria-label="Browse products by type"><span class="category-quick-label">PRODUCT TYPE</span><div class="category-quick-list"><button type="button" class="chip active" data-product-type="All" aria-pressed="true">All products</button></div></nav><nav class="category-quick-nav" id="chips" aria-label="Browse products by design"><span class="category-quick-label">DESIGN</span><div class="category-quick-list"><button type="button" class="chip active" data-cat="All" aria-pressed="true">All designs</button></div></nav>
