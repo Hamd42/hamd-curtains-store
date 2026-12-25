@@ -1,1 +1,25 @@
-const CACHE="hamd-curtains-shell-v1",BASE="/hamd-curtains-store/";self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll([BASE,BASE+"manifest.webmanifest",BASE+"app-icon.svg"])).then(()=>self.skipWaiting())));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;const u=new URL(r.url);if(/\/rest\/|\/auth\/|\/functions\//.test(u.pathname))return;if(r.mode==="navigate"){e.respondWith(fetch(r).catch(()=>caches.match(r).then(x=>x||caches.match(BASE))));return;}e.respondWith(caches.match(r).then(x=>x||fetch(r).then(y=>{if(y.ok)caches.open(CACHE).then(c=>c.put(r,y.clone()));return y;})));});
+const CACHE="hamd-curtains-shell-v2",BASE="/hamd-curtains-store/";
+self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([
+  BASE,
+  BASE+"admin.html",
+  BASE+"manifest.webmanifest",
+  BASE+"admin-manifest.webmanifest",
+  BASE+"app-icon.svg",
+  BASE+"app-icon-192.png",
+  BASE+"app-icon-512.png"
+])).then(()=>self.skipWaiting())));
+self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",event=>{
+  const request=event.request;
+  if(request.method!=="GET"||new URL(request.url).origin!==location.origin)return;
+  const url=new URL(request.url);
+  if(/\\/rest\\/|\\/auth\\/|\\/functions\\//.test(url.pathname))return;
+  if(request.mode==="navigate"){
+    event.respondWith(fetch(request).catch(()=>caches.match(request).then(response=>response||caches.match(BASE+"admin.html")||caches.match(BASE))));
+    return;
+  }
+  event.respondWith(caches.match(request).then(response=>response||fetch(request).then(networkResponse=>{
+    if(networkResponse.ok)caches.open(CACHE).then(cache=>cache.put(request,networkResponse.clone()));
+    return networkResponse;
+  })));
+});
