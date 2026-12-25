@@ -1,4 +1,4 @@
-const CACHE="hamd-curtains-shell-v3",BASE="/hamd-curtains-store/";
+const CACHE="hamd-curtains-shell-v4",BASE="/hamd-curtains-store/";
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([
   BASE,
   BASE+"admin.html",
