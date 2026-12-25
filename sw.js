@@ -1,4 +1,4 @@
-const CACHE="hamd-curtains-shell-v2",BASE="/hamd-curtains-store/";
+const CACHE="hamd-curtains-shell-v3",BASE="/hamd-curtains-store/";
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([
   BASE,
   BASE+"admin.html",
@@ -13,7 +13,7 @@ self.addEventListener("fetch",event=>{
   const request=event.request;
   if(request.method!=="GET"||new URL(request.url).origin!==location.origin)return;
   const url=new URL(request.url);
-  if(/\\/rest\\/|\\/auth\\/|\\/functions\\//.test(url.pathname))return;
+  if(url.pathname.includes("/rest/")||url.pathname.includes("/auth/")||url.pathname.includes("/functions/"))return;
   if(request.mode==="navigate"){
     event.respondWith(fetch(request).catch(()=>caches.match(request).then(response=>response||caches.match(BASE+"admin.html")||caches.match(BASE))));
     return;
