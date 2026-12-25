@@ -1,1 +1,30 @@
-{"id":"/hamd-curtains-store/admin-app","name":"Hamd Collection Admin","short_name":"Hamd Admin","description":"Secure admin dashboard for managing the Hamd Collection online store.","start_url":"/hamd-curtains-store/admin.html","scope":"/hamd-curtains-store/","display":"standalone","orientation":"portrait","background_color":"#f7f4ee","theme_color":"#171713","icons":[{"src":"app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}],"categories":["business","productivity"]}
+{
+  "id": "/hamd-curtains-store/admin-app",
+  "name": "Hamd Collection Admin",
+  "short_name": "Hamd Admin",
+  "description": "Secure admin dashboard for managing the Hamd Collection online store.",
+  "start_url": "/hamd-curtains-store/admin.html",
+  "scope": "/hamd-curtains-store/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f4ee",
+  "theme_color": "#171713",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity"
+  ]
+}
