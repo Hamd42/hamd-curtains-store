@@ -5,8 +5,6 @@ self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c
   BASE+"manifest.webmanifest",
   BASE+"admin-manifest.webmanifest",
   BASE+"app-icon.svg",
-  BASE+"app-icon-192.png",
-  BASE+"app-icon-512.png"
 ])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
