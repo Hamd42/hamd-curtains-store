@@ -1,12 +1,10 @@
-const CACHE="hamd-curtains-shell-v5",BASE="/hamd-curtains-store/";
+const CACHE="hamd-curtains-shell-v6",BASE="/hamd-curtains-store/";
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([
   BASE,
   BASE+"admin.html",
   BASE+"manifest.webmanifest",
   BASE+"admin-manifest.webmanifest",
-  BASE+"app-icon.svg",
-  BASE+"app-icon-192.svg",
-  BASE+"app-icon-512.svg"
+  BASE+"app-icon.svg"
 ])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
