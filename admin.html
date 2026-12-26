@@ -469,9 +469,9 @@ async function moveAllOrdersToTrash(){
  if(!confirmed)return;
  button.disabled=true;button.textContent="Moving orders…";
  try{
-  const {data,error}=await db.from("orders").update({trash_at:new Date().toISOString()}).is("trash_at",null).select("id");
+  const {error}=await db.from("orders").update({trash_at:new Date().toISOString()}).is("trash_at",null);
   if(error)throw error;
-  const moved=(data||[]).length;
+  const moved=activeOrders.length;
   showMsg("dashmsg",moved+" order(s) moved to Trash. You can restore them from Admin → Trash. Stock was not changed.");
   await loadOrders();
  }catch(err){
