@@ -776,6 +776,11 @@ header .nav .menu-toggle{align-self:center;margin-left:8px;border-color:#c6a45e;
 .testimonials-empty{grid-column:1/-1;text-align:center;padding:32px 15px;border:1px solid #e8e0d3;color:#81796c;font:italic 15px Georgia;background:#fff}
 @media(max-width:700px){.testimonials-section{padding:42px 16px 48px}.testimonials-heading{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:20px}.testimonials-heading h2{font-size:30px}.testimonial-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);gap:7px;min-height:245px}.testimonial-card{padding:15px 12px;min-height:180px}.testimonial-card.is-side{transform:scale(.82);filter:blur(1.1px)}.testimonial-card.is-center{min-height:220px;padding:20px 15px}.testimonial-quote{font-size:12px;line-height:1.55}.is-center .testimonial-quote{font-size:15px}.testimonial-name{font-size:9px}.testimonial-product{font-size:8px}.testimonial-verified,.testimonial-sample-label{font-size:6px;padding:3px}.testimonial-stars{font-size:10px;letter-spacing:1px;margin-bottom:9px}}
 @media(max-width:420px){.testimonial-stage{grid-template-columns:minmax(0,.72fr) minmax(0,1.7fr) minmax(0,.72fr);gap:2px}.testimonial-card.is-side{transform:scale(.78);padding:12px 7px}.testimonial-card.is-center{padding:17px 12px}.testimonial-card.is-side .testimonial-quote{font-size:10px}.testimonial-card.is-side .testimonial-person{display:block}.testimonial-card.is-side .testimonial-sample-label,.testimonial-card.is-side .testimonial-verified{display:none}}
+/* A single approved review must span the full testimonial stage, not sit in grid column one */
+.testimonial-stage.has-single-review{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+.testimonial-stage.has-single-review>.testimonial-card{grid-column:1/-1!important;width:100%!important;max-width:none!important;min-width:0!important;transform:none!important;filter:none!important;opacity:1!important}
+.testimonial-stage.has-single-review .testimonial-quote{overflow-wrap:anywhere;word-break:normal}
+
 </style>
 
 <style>
@@ -908,6 +913,7 @@ function renderHomeTestimonials(){
  if(!homeTestimonialItems.length){box.innerHTML='<div class="testimonials-empty">Verified customer reviews will appear here after customers share their experience and the reviews are approved.</div>';if(controls)controls.hidden=true;return;}
  if(controls)controls.hidden=false;
  const n=homeTestimonialItems.length,idx=homeTestimonialIndex%n;
+ box.classList.toggle("has-single-review",n===1);
  const indices=n===1?[idx]:[(idx-1+n)%n,idx,(idx+1)%n];
  box.innerHTML=indices.map((itemIndex,pos)=>{const r=homeTestimonialItems[itemIndex],side=n>1&&pos!==1;return '<article class="testimonial-card '+(side?'is-side':'is-center')+'"><div class="testimonial-stars" aria-label="'+r.stars+' out of 5 stars">'+('★'.repeat(r.stars))+('☆'.repeat(5-r.stars))+'</div><blockquote class="testimonial-quote">“'+safe(r.text)+'”</blockquote><div class="testimonial-person"><div><span class="testimonial-name">'+safe(r.name)+'</span><span class="testimonial-product">'+safe(r.product)+'</span></div><span class="testimonial-verified">✓ VERIFIED BUYER</span></div></article>';}).join("");
  const p=$("testimonialPosition");if(p)p.textContent=String(idx+1).padStart(2,"0")+" / "+String(n).padStart(2,"0");
