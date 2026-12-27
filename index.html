@@ -763,6 +763,7 @@ header .nav .menu-toggle{align-self:center;margin-left:8px;border-color:#c6a45e;
 .testimonial-card.is-center{transform:scale(1);opacity:1;filter:none;min-height:270px;padding:34px 32px;box-shadow:0 20px 55px #3a2d161c;border-color:#d9c9a9}
 .testimonial-stars{color:#a47b3e;letter-spacing:3px;font-size:13px;margin-bottom:15px}
 .testimonial-quote{font:italic 16px/1.65 Georgia,serif;color:#383226;margin:0 0 22px;flex:1;overflow-wrap:anywhere}
+.testimonial-photo{display:block;width:100%;max-width:360px;max-height:280px;object-fit:contain;object-position:left center;margin:0 0 18px;border:1px solid #eee8de;border-radius:9px;background:#faf8f3}.testimonial-card.is-side .testimonial-photo{max-height:150px;object-fit:cover}.testimonial-stage.has-single-review .testimonial-photo{max-width:min(100%,460px);max-height:360px}@media(max-width:700px){.testimonial-photo{max-width:100%;max-height:240px;margin-bottom:13px}.testimonial-card.is-side .testimonial-photo{max-height:100px}}
 .is-center .testimonial-quote{font-size:clamp(17px,1.6vw,21px);line-height:1.7}
 .testimonial-person{border-top:1px solid #eee8de;padding-top:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .testimonial-name{font-size:11px;font-weight:800;color:#28251e}
@@ -915,17 +916,22 @@ function renderHomeTestimonials(){
  const n=homeTestimonialItems.length,idx=homeTestimonialIndex%n;
  box.classList.toggle("has-single-review",n===1);
  const indices=n===1?[idx]:[(idx-1+n)%n,idx,(idx+1)%n];
- box.innerHTML=indices.map((itemIndex,pos)=>{const r=homeTestimonialItems[itemIndex],side=n>1&&pos!==1;return '<article class="testimonial-card '+(side?'is-side':'is-center')+'"><div class="testimonial-stars" aria-label="'+r.stars+' out of 5 stars">'+('★'.repeat(r.stars))+('☆'.repeat(5-r.stars))+'</div><blockquote class="testimonial-quote">“'+safe(r.text)+'”</blockquote><div class="testimonial-person"><div><span class="testimonial-name">'+safe(r.name)+'</span><span class="testimonial-product">'+safe(r.product)+'</span></div><span class="testimonial-verified">✓ VERIFIED BUYER</span></div></article>';}).join("");
+  box.innerHTML=indices.map((itemIndex,pos)=>{const r=homeTestimonialItems[itemIndex],side=n>1&&pos!==1,photo=r.photoUrl?'<img class="testimonial-photo" src="'+safe(r.photoUrl)+'" alt="Photo shared by '+safe(r.name)+' with their customer review" loading="lazy" decoding="async">':"";return '<article class="testimonial-card '+(side?'is-side':'is-center')+'"><div class="testimonial-stars" aria-label="'+r.stars+' out of 5 stars">'+('★'.repeat(r.stars))+('☆'.repeat(5-r.stars))+'</div>'+photo+'<blockquote class="testimonial-quote">“'+safe(r.text)+'”</blockquote><div class="testimonial-person"><div><span class="testimonial-name">'+safe(r.name)+'</span><span class="testimonial-product">'+safe(r.product)+'</span></div><span class="testimonial-verified">✓ VERIFIED BUYER</span></div></article>';}).join("");
  const p=$("testimonialPosition");if(p)p.textContent=String(idx+1).padStart(2,"0")+" / "+String(n).padStart(2,"0");
 }
 function moveHomeTestimonial(step){if(!homeTestimonialItems.length)return;homeTestimonialIndex=(homeTestimonialIndex+step+homeTestimonialItems.length)%homeTestimonialItems.length;renderHomeTestimonials();}
 async function loadHomeTestimonials(){
  const box=$("homeTestimonials");if(!box||!db)return;
  try{
-  const {data,error}=await db.from("product_reviews").select("customer_name,review_text,rating,verified_purchase,product_id,created_at").eq("status","approved").eq("verified_purchase",true).order("created_at",{ascending:false}).limit(6);
+   const {data,error}=await db.from("product_reviews").select("customer_name,review_text,rating,verified_purchase,product_id,created_at,photo_path").eq("status","approved").eq("verified_purchase",true).order("created_at",{ascending:false}).limit(6);
   if(error)throw error;
   const names={};(products||[]).forEach(p=>names[String(p.id)]=p.name);
-  homeTestimonialItems=(data||[]).filter(r=>String(r.review_text||"").trim()&&String(r.customer_name||"").trim()).map(r=>({text:String(r.review_text).trim(),name:String(r.customer_name).trim(),stars:Math.max(1,Math.min(5,Number(r.rating)||5)),product:names[String(r.product_id)]||"Hamd Collection customer"}));
+   const approvedReviews=(data||[]).filter(r=>String(r.review_text||"").trim()&&String(r.customer_name||"").trim());
+   homeTestimonialItems=await Promise.all(approvedReviews.map(async r=>{
+    let photoUrl=null;
+    if(r.photo_path){try{const {data:photoData,error:photoError}=await db.storage.from("product-review-photos").createSignedUrl(r.photo_path,3600);if(photoError)throw photoError;photoUrl=photoData?.signedUrl||null;}catch(photoError){console.warn("Homepage review photo could not be loaded:",photoError);}}
+    return {text:String(r.review_text).trim(),name:String(r.customer_name).trim(),stars:Math.max(1,Math.min(5,Number(r.rating)||5)),product:names[String(r.product_id)]||"Hamd Collection customer",photoUrl};
+   }));
   homeTestimonialIndex=0;renderHomeTestimonials();
  }catch(err){console.warn("Homepage verified testimonials unavailable:",err);homeTestimonialItems=[];homeTestimonialIndex=0;renderHomeTestimonials();}
 }
