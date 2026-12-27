@@ -112,6 +112,46 @@ footer{padding:32px 20px;background:linear-gradient(110deg,#080807,#17150f)}
 @media(max-width:760px){.full-description{margin:20px 14px 0;padding:22px 18px;border-radius:13px}}
 
 .seo-highlight-wrap{margin-top:22px;padding-top:18px;border-top:1px solid #eee7dc}.seo-highlight-wrap h3{font:700 16px "Playfair Display",Georgia;color:#30291d;margin:0 0 12px}.seo-highlight-wrap .product-highlights{margin:0}
+
+/* Responsive customer reviews */
+.review-panel,.review-panel *{box-sizing:border-box}
+.review-panel{width:calc(100% - 24px);max-width:1100px;min-width:0;overflow:hidden}
+.review-heading,.review-list,.review-item,.review-form{min-width:0;max-width:100%}
+.review-heading>div:first-child{min-width:0}
+.review-heading p,.review-item p,.review-verification-note,.review-muted{overflow-wrap:anywhere}
+.review-item-head{min-width:0}
+.review-item-head>div{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.review-verified{margin-left:0;white-space:normal}
+.review-form{width:100%}
+.review-form label{min-width:0;width:100%}
+.review-form input,.review-form select,.review-form textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.review-form input[type=file]{font-size:12px}
+.review-photo{width:auto;max-width:100%;height:auto}
+@media(max-width:600px){
+ .review-panel{width:calc(100% - 24px);margin:20px 12px 32px;padding:16px 14px;border-radius:12px}
+ .review-heading{align-items:flex-start;gap:10px;padding-bottom:14px}
+ .review-heading h2{font-size:21px;line-height:1.25}
+ .review-heading p{font-size:11px;max-width:230px}
+ .review-average{font-size:20px;white-space:nowrap}
+ .review-average small{font-size:10px}
+ #reviewCount{font-size:10px;max-width:92px;line-height:1.4}
+ .review-item{padding:15px 0}
+ .review-item-head{align-items:flex-start;gap:7px}
+ .review-item-head time{flex-shrink:0}
+ .review-item strong{overflow-wrap:anywhere}
+ .review-item p{font-size:13px;line-height:1.7}
+ .review-form{padding:16px 12px;gap:11px}
+ .review-form h3{font-size:19px}
+ .review-form .review-verification-note{padding:10px;font-size:11px}
+ .review-form button{width:100%;justify-self:stretch;text-align:center;white-space:normal}
+}
+@media(max-width:360px){
+ .review-heading h2{font-size:19px}
+ .review-heading{gap:7px}
+ .review-average{font-size:18px}
+ .review-panel{padding:14px 11px}
+}
+
 </style>
 </head>
 <body>
