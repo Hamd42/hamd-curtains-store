@@ -10,6 +10,10 @@ on conflict (id) do update set
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
+-- Add the review photo column before policies reference it.
+alter table public.product_reviews
+  add column if not exists photo_path text;
+
 drop policy if exists "Public can view product review photos" on storage.objects;
 create policy "Public can view product review photos"
 on storage.objects for select
@@ -33,9 +37,6 @@ with check (
   bucket_id = 'product-review-photos'
   and name ~ '^[0-9a-fA-F-]{36}/[0-9]+-[a-z0-9]+\.(jpg|png|webp)$'
 );
-
-alter table public.product_reviews
-  add column if not exists photo_path text;
 
 -- Replace the existing verified-review function with a photo-aware version.
 drop function if exists public.submit_verified_product_review(uuid,text,uuid,integer,text);
