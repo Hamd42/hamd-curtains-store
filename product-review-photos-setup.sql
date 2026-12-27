@@ -4,9 +4,9 @@
 -- Uploads are limited to image formats and 5 MB per file.
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('product-review-photos', 'product-review-photos', true, 5242880, array['image/jpeg','image/png','image/webp'])
+values ('product-review-photos', 'product-review-photos', false, 5242880, array['image/jpeg','image/png','image/webp'])
 on conflict (id) do update set
-  public = excluded.public,
+  public = false,
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
@@ -14,7 +14,16 @@ drop policy if exists "Public can view product review photos" on storage.objects
 create policy "Public can view product review photos"
 on storage.objects for select
 to anon, authenticated
-using (bucket_id = 'product-review-photos');
+using (
+  bucket_id = 'product-review-photos'
+  and (
+    exists (
+      select 1 from public.product_reviews r
+      where r.photo_path = storage.objects.name and r.status = 'approved'
+    )
+    or (auth.jwt()->>'email') = 'hamdmarts.info@gmail.com'
+  )
+);
 
 drop policy if exists "Customers can upload product review photos" on storage.objects;
 create policy "Customers can upload product review photos"
