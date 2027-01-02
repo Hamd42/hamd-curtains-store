@@ -5,15 +5,53 @@
 <title>Ready-Made Curtains in Pakistan | Hamd Collection</title>
 <meta name="description" content="Shop ready-made curtains online in Pakistan at Hamd Collection. View product photos, available colours, current prices and stock before ordering."><meta name="keywords" content=""><meta property="og:type" content="product"><meta property="og:title" content="Ready-Made Curtains in Pakistan | Hamd Collection"><meta property="og:description" content="Shop ready-made curtains online in Pakistan. View product photos, available colours, prices and stock at Hamd Collection."><meta name="robots" content="index,follow"><link rel="canonical" href="https://hamd42.github.io/hamd-curtains-store/product.html"><meta property="og:url" content="https://hamd42.github.io/hamd-curtains-store/product.html"><meta property="og:image" content=""><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content=""><script type="application/ld+json" id="productSchema"></script>
 <script>
-/* Set the product-specific canonical URL immediately, before product data loads. */
+/* Give known product URLs distinct metadata before the product database loads. */
 (function(){
   const id = new URLSearchParams(window.location.search).get("id");
   if (!id) return;
   const productUrl = window.location.origin + window.location.pathname + "?id=" + encodeURIComponent(id);
+  const products = {
+    "64fe038f-fbd6-4418-a3ee-d9eabc922d96": {
+      name: "Plain Velvet Curtains",
+      title: "Plain Velvet Curtains in Pakistan | Hamd Collection",
+      description: "Shop Plain Velvet Curtains online in Pakistan at Hamd Collection. Explore product photos, available colours, current price and stock, then order online with nationwide delivery."
+    },
+    "fd9bd00c-e65b-46fa-aca3-29e68991dba2": {
+      name: "Digital Print Curtains",
+      title: "Digital Print Curtains in Pakistan | Hamd Collection",
+      description: "Shop Digital Print Curtains online in Pakistan at Hamd Collection. Explore product photos, available designs, current price and stock, then order online with nationwide delivery."
+    }
+  };
+  const product = products[id];
+  const setMeta = (selector, attr, value) => {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute(attr, value);
+  };
   const canonical = document.querySelector('link[rel="canonical"]');
-  const ogUrl = document.querySelector('meta[property="og:url"]');
   if (canonical) canonical.setAttribute("href", productUrl);
-  if (ogUrl) ogUrl.setAttribute("content", productUrl);
+  setMeta('meta[property="og:url"]', "content", productUrl);
+  if (!product) {
+    setMeta('meta[name="robots"]', "content", "noindex,follow");
+    return;
+  }
+  document.title = product.title;
+  setMeta('meta[name="description"]', "content", product.description);
+  setMeta('meta[property="og:title"]', "content", product.title);
+  setMeta('meta[property="og:description"]', "content", product.description);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": product.name,
+    "description": product.description,
+    "brand": {"@type": "Brand", "name": "Hamd Collection"},
+    "url": productUrl
+  };
+  const node = document.getElementById("productSchema");
+  if (node) node.textContent = JSON.stringify(schema);
+  document.addEventListener("DOMContentLoaded", function(){
+    const heading = document.querySelector("#content .state h1");
+    if (heading) heading.textContent = product.name;
+  });
 })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
