@@ -51,6 +51,8 @@
   document.addEventListener("DOMContentLoaded", function(){
     const heading = document.querySelector("#content .state h1");
     if (heading) heading.textContent = product.name;
+    const intro = document.querySelector("#content .state p");
+    if (intro) intro.textContent = product.description;
   });
 })();
 </script>
